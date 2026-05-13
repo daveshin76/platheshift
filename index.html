@@ -1,0 +1,3617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>The Shift — PLA</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════
+   THE SHIFT — DESIGN SYSTEM
+   Aesthetic: Dark editorial luxury × Korean academic
+═══════════════════════════════════════ */
+:root{
+  /* Brand */
+  --shift-black:#0a0a0f;
+  --shift-white:#f5f3ee;
+  --shift-gold:#d4a843;
+  --shift-gold2:#f0c96a;
+  --shift-cream:#f0e8d4;
+  --shift-red:#c0392b;
+  --shift-teal:#1a6b6b;
+  --shift-navy:#0f1e35;
+  --shift-purple:#4a2d6e;
+  --shift-green:#1a5028;
+  --shift-slate:#2c3e50;
+  /* Chapter colors */
+  --c1:#1a6b6b; /* 결속장치 — teal */
+  --c2:#4a2d6e; /* Shell Noun — purple */
+  --c3:#1a3a6b; /* 연결사 — deep blue */
+  --c4:#7a2d1a; /* 글의구조 — rust */
+  --c5:#1a5028; /* 수사장치 — forest */
+  --c6:#2d1a5a; /* Metadiscourse — indigo */
+  /* Slide dimensions */
+  --sw:900px;
+  --sh:560px;
+  /* Typography scale */
+  --t-xs:.65rem; --t-sm:.78rem; --t-base:.9rem;
+  --t-md:1.05rem; --t-lg:1.3rem; --t-xl:1.7rem;
+  --t-2xl:2.2rem; --t-3xl:3rem;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:#0d0d12;
+  color:var(--shift-white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── TOPBAR ── */
+#topbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(10,10,15,.95);
+  border-bottom:1px solid rgba(212,168,67,.25);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;
+  padding:0 20px;height:44px;
+  gap:0;
+}
+.tb-brand{
+  font-family:'Playfair Display',serif;
+  font-size:.88rem;font-style:italic;
+  color:var(--shift-gold);
+  padding-right:16px;
+  border-right:1px solid rgba(255,255,255,.12);
+  margin-right:6px;
+  white-space:nowrap;letter-spacing:.5px;
+}
+.tb-ch{
+  background:none;border:none;
+  color:rgba(255,255,255,.4);
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:.7rem;padding:0 8px;height:100%;
+  cursor:pointer;transition:color .15s;
+  white-space:nowrap;
+  border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+}
+.tb-ch:hover,.tb-ch.on{color:var(--shift-gold);border-bottom-color:var(--shift-gold);}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+#slide-counter{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;color:rgba(255,255,255,.3);
+}
+#score-pill{
+  background:rgba(212,168,67,.15);
+  border:1px solid rgba(212,168,67,.3);
+  border-radius:20px;padding:3px 12px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;color:var(--shift-gold);
+  cursor:pointer;transition:all .2s;
+}
+#score-pill:hover{background:rgba(212,168,67,.25);}
+
+/* ── MAIN CANVAS ── */
+#canvas{
+  display:flex;flex-direction:column;
+  align-items:center;
+  gap:0;
+}
+
+/* ── SLIDE BASE ── */
+
+
+.slide-num{
+  position:absolute;bottom:14px;right:18px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;color:rgba(255,255,255,.2);
+  letter-spacing:1px;
+}
+/* Scroll mode — show all */
+
+.s-cover::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 40%,rgba(212,168,67,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 60%,rgba(26,107,107,.15) 0%,transparent 60%);
+}
+.s-cover::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(212,168,67,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(212,168,67,.03) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.cover-inner{position:relative;z-index:2;padding:80px 24px 36px;}
+.cover-eyebrow{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.62rem;font-weight:700;letter-spacing:4px;
+  color:rgba(212,168,67,.6);text-transform:uppercase;
+  border:1px solid rgba(212,168,67,.2);
+  padding:4px 14px;border-radius:2px;
+  margin-bottom:24px;
+}
+.cover-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,7vw,5.5rem);
+  font-weight:900;line-height:.9;
+  color:#fff;letter-spacing:-2px;
+  margin-bottom:6px;
+}
+.cover-h1 em{color:var(--shift-gold);font-style:italic;}
+.cover-sub{
+  font-family:'Noto Serif KR',serif;
+  font-size:clamp(.9rem,2vw,1.2rem);
+  color:rgba(255,255,255,.45);
+  margin-bottom:36px;letter-spacing:2px;
+}
+.cover-divider{
+  width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--shift-gold),transparent);
+  margin:0 auto 28px;
+}
+.cover-pills{
+  display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;margin-bottom:32px;
+}
+.cpill{
+  font-size:.72rem;padding:5px 14px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.55);
+  font-family:'JetBrains Mono',monospace;
+}
+.cpill.active-pill{
+  background:rgba(212,168,67,.15);
+  border-color:rgba(212,168,67,.4);
+  color:var(--shift-gold2);
+}
+.cover-footer-line{
+  font-size:.65rem;color:rgba(255,255,255,.2);
+  letter-spacing:2px;font-family:'JetBrains Mono',monospace;
+}
+
+/* CHAPTER OPENER */
+.s-ch-open{
+  min-height:var(--sh);
+  justify-content:flex-end;
+  padding:0;
+}
+.cho-bg{
+  position:absolute;inset:0;
+}
+.cho-num{
+  position:absolute;
+  font-family:'Playfair Display',serif;
+  font-size:16rem;font-weight:900;font-style:italic;
+  line-height:1;opacity:.06;
+  right:-10px;top:-20px;
+  color:#fff;
+  pointer-events:none;
+}
+.cho-content{
+  position:relative;z-index:2;
+  padding:80px 20px 24px;
+}
+.cho-badge{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;font-weight:700;letter-spacing:3px;
+  padding:3px 10px;border-radius:2px;
+  background:rgba(255,255,255,.12);
+  color:rgba(255,255,255,.6);
+  margin-bottom:10px;
+}
+.cho-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:900;font-style:italic;
+  color:#fff;line-height:1.1;margin-bottom:8px;
+}
+.cho-subtitle{
+  font-family:'Noto Serif KR',serif;
+  font-size:1rem;color:rgba(255,255,255,.55);
+  margin-bottom:16px;
+}
+.cho-desc{
+  font-size:.85rem;color:rgba(255,255,255,.5);
+  line-height:1.7;max-width:540px;
+}
+.cho-divider{
+  width:36px;height:2px;
+  margin:12px 0;
+}
+
+/* CONCEPT SLIDE */
+.s-concept{
+  background:var(--shift-white);
+  color:#1a1208;
+  padding:80px 44px 36px;
+}
+.s-concept .s-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;font-weight:700;letter-spacing:3px;
+  color:rgba(0,0,0,.3);text-transform:uppercase;
+  margin-bottom:6px;
+}
+.s-concept .s-h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.4rem,3vw,2rem);
+  font-weight:700;color:#0a0a0f;
+  margin-bottom:16px;line-height:1.15;
+}
+.s-concept .s-h2 em{font-style:italic;color:var(--c1);}
+
+/* DARK CONTENT SLIDE */
+.s-dark{
+  background:var(--shift-navy);
+  padding:80px 44px 36px;
+}
+.s-dark .s-eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;font-weight:700;letter-spacing:3px;
+  color:rgba(212,168,67,.5);text-transform:uppercase;
+  margin-bottom:6px;
+}
+.s-dark .s-h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.3rem,2.5vw,1.8rem);
+  font-weight:700;color:#fff;
+  margin-bottom:14px;line-height:1.2;
+}
+
+/* SPLIT LAYOUT */
+.s-split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:var(--sh);
+}
+.split-left,.split-right{
+  padding:36px 32px;
+  display:flex;flex-direction:column;
+  justify-content:center;
+}
+.split-left{background:var(--shift-navy);}
+.split-right{background:var(--shift-white);color:#1a1208;}
+
+/* PASSAGE SLIDE */
+.s-passage{
+  background:#fff;
+  color:#1a1208;
+  padding:80px 44px 28px;
+}
+.pass-header{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;
+}
+.pass-num{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.pass-title{font-weight:700;font-size:.9rem;color:#0a0a0f;}
+.pass-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.ptag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;font-weight:700;
+  padding:2px 7px;border-radius:10px;
+}
+.ptag-a{background:#dbeafe;color:#1e40af;}
+.ptag-b{background:#dcfce7;color:#166534;}
+.ptag-c{background:#fef9c3;color:#854d0e;}
+.ptag-d{background:#ede9fe;color:#6d28d9;}
+.pass-tip{
+  background:#fefce8;
+  border-left:3px solid var(--shift-gold);
+  padding:8px 14px;border-radius:0 6px 6px 0;
+  font-size:.78rem;color:#7c5c00;
+  margin-bottom:12px;line-height:1.6;
+}
+.pass-body{
+  font-size:.88rem;line-height:2;
+  color:#333;
+  border:1px solid #e5e7eb;
+  border-radius:8px;padding:14px 18px;
+  background:#fafaf8;
+}
+.hl-a{background:#dbeafe;color:#1e40af;padding:1px 3px;border-radius:3px;font-weight:700;}
+.hl-b{background:#ede9fe;color:#6d28d9;padding:1px 3px;border-radius:3px;font-weight:700;}
+.hl-c{background:#fed7aa;color:#92400e;padding:1px 3px;border-radius:3px;font-weight:700;}
+.hl-d{background:#bbf7d0;color:#065f46;padding:1px 3px;border-radius:3px;font-weight:700;}
+.hl-e{background:#fecdd3;color:#be123c;padding:1px 3px;border-radius:3px;font-weight:700;}
+
+/* Q&A SLIDE */
+.s-qa{
+  background:var(--shift-white);
+  color:#1a1208;
+  padding:80px 36px 24px;
+}
+.qa-title{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;font-weight:700;letter-spacing:2px;
+  color:rgba(0,0,0,.3);text-transform:uppercase;
+  margin-bottom:14px;
+}
+.q-block{
+  margin-bottom:16px;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  overflow:hidden;
+}
+.q-stem2{
+  background:#f9fafb;
+  padding:10px 14px;
+  font-size:.85rem;font-weight:600;
+  color:#0a0a0f;
+  border-bottom:1px solid #e5e7eb;
+  line-height:1.5;
+}
+.q-stem2 small{font-size:.75rem;font-weight:400;color:#666;}
+.q-opts2{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;
+}
+.opt2{
+  padding:8px 14px;
+  font-size:.8rem;color:#444;
+  cursor:pointer;
+  border-right:1px solid #e5e7eb;
+  border-bottom:1px solid #e5e7eb;
+  transition:background .15s;
+  line-height:1.45;
+}
+.opt2:nth-child(even){border-right:none;}
+.opt2:nth-last-child(-n+2){border-bottom:none;}
+.opt2:hover{background:#f0f9ff;}
+.opt2.ok{background:#f0fdf4!important;color:#166534!important;font-weight:700;pointer-events:none;}
+.opt2.no{background:#fef2f2!important;color:#dc2626!important;pointer-events:none;}
+.opt2.dim{pointer-events:none;opacity:.5;}
+.q-exp2{
+  display:none;background:#fffbeb;
+  border-top:1px solid #fde68a;
+  padding:10px 14px;
+  font-size:.8rem;color:#555;line-height:1.65;
+}
+.q-exp2.show{display:block;}
+.q-exp2 strong{color:#0a0a0f;}
+
+/* CONCEPT BOXES */
+.concept-box{
+  background:#fff;border:1px solid #e5e7eb;
+  border-radius:10px;padding:14px 18px;
+  margin-bottom:10px;
+}
+.cb-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.62rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:6px;
+}
+.cb-title{font-size:.92rem;font-weight:700;color:#0a0a0f;margin-bottom:4px;}
+.cb-desc{font-size:.82rem;color:#555;line-height:1.65;}
+.cb-example{
+  background:#f9fafb;border-radius:6px;
+  padding:8px 12px;margin-top:8px;
+  font-size:.8rem;color:#333;
+  border-left:3px solid;
+  font-style:italic;
+}
+
+/* COMPARISON TABLE */
+.cmp-table{
+  width:100%;border-collapse:collapse;
+  font-size:.82rem;
+}
+.cmp-table th{
+  background:#f3f4f6;
+  padding:8px 12px;
+  text-align:left;font-weight:700;
+  color:#0a0a0f;border-bottom:2px solid #e5e7eb;
+}
+.cmp-table td{
+  padding:8px 12px;
+  border-bottom:1px solid #f3f4f6;
+  color:#444;vertical-align:top;
+  line-height:1.55;
+}
+.cmp-table tr:last-child td{border-bottom:none;}
+.cmp-table tr:hover td{background:#fafaf8;}
+
+/* HIGHLIGHT BOXES */
+.hbox{
+  border-radius:8px;padding:12px 16px;
+  margin-bottom:10px;font-size:.84rem;
+  line-height:1.65;
+}
+.hbox-gold{background:#fffbeb;border-left:3px solid var(--shift-gold);color:#7c5c00;}
+.hbox-blue{background:#eff6ff;border-left:3px solid #3b82f6;color:#1e40af;}
+.hbox-red{background:#fef2f2;border-left:3px solid #ef4444;color:#991b1b;}
+.hbox-green{background:#f0fdf4;border-left:3px solid #22c55e;color:#166534;}
+.hbox-purple{background:#faf5ff;border-left:3px solid #a855f7;color:#6b21a8;}
+.hbox-teal{background:#f0fdfa;border-left:3px solid #14b8a6;color:#0f766e;}
+.hbox-indigo{background:#eef2ff;border-left:3px solid #6366f1;color:#3730a3;}
+
+.hbox strong,.hbox b{font-weight:700;}
+.hbox code{
+  background:rgba(0,0,0,.07);
+  padding:1px 5px;border-radius:3px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;
+}
+
+/* GRID LAYOUTS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;}
+.g2x2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;}
+
+/* CARDS */
+.card{
+  background:#fff;border:1px solid #e5e7eb;
+  border-radius:10px;padding:14px;
+}
+.card-dark{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;padding:14px;
+}
+.card-head{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.65rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:6px;color:#999;
+}
+.card-dark .card-head{color:rgba(255,255,255,.4);}
+.card-title{font-size:.88rem;font-weight:700;color:#0a0a0f;margin-bottom:4px;}
+.card-dark .card-title{color:#fff;}
+.card-body{font-size:.8rem;color:#555;line-height:1.6;}
+.card-dark .card-body{color:rgba(255,255,255,.55);}
+
+/* BADGE */
+.badge{
+  display:inline-block;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.58rem;font-weight:700;letter-spacing:1.5px;
+  padding:2px 8px;border-radius:2px;
+  text-transform:uppercase;
+}
+
+/* ACCENT LINE */
+.accent-line{
+  width:36px;height:3px;border-radius:2px;
+  margin-bottom:14px;
+}
+
+/* FLOW ARROW */
+.flow{display:flex;align-items:center;gap:6px;font-size:.8rem;}
+.flow-arrow{color:var(--shift-gold);font-size:1rem;}
+
+/* CHECKLIST */
+.checklist{list-style:none;font-size:.85rem;color:#444;}
+.checklist li{
+  padding:6px 0;
+  border-bottom:1px dashed #e5e7eb;
+  display:flex;align-items:flex-start;gap:8px;
+  line-height:1.5;
+}
+.checklist li:last-child{border-bottom:none;}
+.checklist li::before{
+  content:'□';color:#999;flex-shrink:0;margin-top:1px;
+}
+.checklist.dark{color:rgba(255,255,255,.7);}
+.checklist.dark li::before{color:rgba(255,255,255,.3);}
+.checklist.dark li{border-bottom-color:rgba(255,255,255,.08);}
+
+/* QUOTE */
+.pull-quote{
+  border-left:4px solid var(--shift-gold);
+  padding:10px 18px;margin:10px 0;
+  font-family:'Noto Serif KR',serif;
+  font-size:.92rem;font-style:italic;
+  color:#333;line-height:1.7;
+}
+.pull-quote.dark{color:rgba(255,255,255,.8);border-color:var(--shift-gold);}
+
+/* TABLE OF CONTENTS */
+.toc-item{
+  display:flex;align-items:center;gap:12px;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);
+  cursor:pointer;transition:all .15s;
+}
+.toc-item:hover{padding-left:8px;}
+.toc-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.62rem;color:var(--shift-gold);
+  width:28px;flex-shrink:0;
+}
+.toc-ch{font-size:.82rem;color:rgba(255,255,255,.7);flex:1;}
+.toc-pg{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.6rem;color:rgba(255,255,255,.25);
+}
+
+/* METADISCOURSE SPECIAL */
+.md-category{
+  border-radius:8px;overflow:hidden;
+  margin-bottom:8px;
+}
+.md-cat-head{
+  padding:8px 14px;
+  display:flex;align-items:center;gap:8px;
+}
+.md-cat-icon{font-size:.9rem;}
+.md-cat-name{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+.md-cat-body{
+  padding:8px 14px;font-size:.8rem;line-height:1.65;
+}
+.md-marker-list{
+  display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;
+}
+.md-marker{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.7rem;padding:2px 8px;
+  border-radius:4px;font-weight:600;
+}
+
+/* INTERACTIVE SPECTRUM */
+.spectrum{
+  display:flex;align-items:stretch;
+  border-radius:8px;overflow:hidden;
+  margin:10px 0;height:48px;
+}
+.spec-item{
+  flex:1;display:flex;align-items:center;
+  justify-content:center;
+  font-size:.72rem;font-weight:700;
+  font-family:'JetBrains Mono',monospace;
+  text-align:center;padding:4px;
+}
+
+/* RESPONSIVE */
+@media(max-width:920px){
+  :root{--sw:100%;--sh:auto;}
+  .s-split{grid-template-columns:1fr;}
+  .g3,.g4{grid-template-columns:1fr 1fr;}
+  .q-opts2{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .g2,.g3,.g4{grid-template-columns:1fr;}
+  .cho-title{font-size:1.6rem;}
+  .cover-h1{font-size:2.8rem;}
+}
+
+/* ── PROGRESS BAR ── */
+#progress{
+  position:fixed;bottom:0;left:0;right:0;
+  height:2px;background:rgba(255,255,255,.05);
+  z-index:999;
+}
+#progress-fill{
+  height:100%;background:var(--shift-gold);
+  transition:width .3s ease;width:0%;
+}
+
+/* ── NAV ARROWS ── */
+#nav-arrows{
+  position:fixed;bottom:28px;
+  left:50%;transform:translateX(-50%);
+  display:flex;gap:12px;z-index:9998;
+}
+.nav-arr{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(20,20,28,.85);
+  border:1px solid rgba(212,168,67,.5);
+  color:var(--shift-gold);
+  font-size:1.2rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  backdrop-filter:blur(8px);
+  box-shadow:0 2px 12px rgba(0,0,0,.4);
+}
+.nav-arr:hover{background:rgba(212,168,67,.3);}
+#btn-scroll-mode{
+  width:auto;border-radius:26px;
+  padding:0 14px;font-size:.65rem;
+  font-family:'JetBrains Mono',monospace;
+  letter-spacing:1px;
+}
+
+/* BACK COVER */
+.s-back{
+  background:var(--shift-black);
+  min-height:var(--sh);
+  justify-content:center;align-items:center;
+  text-align:center;
+}
+
+/* ── PW OVERLAY ── */
+#pw-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:#0a0a0f;
+  display:none;
+}
+
+
+
+/* ── RESET / BASE ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  height:100%; width:100%;
+  overflow:hidden;
+  background:#0a0a0f;
+  font-family:'Noto Sans KR',sans-serif;
+}
+
+/* ── VIEWPORT CONTAINER ── */
+#app{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* ── TOPBAR ── */
+#topbar{
+  flex-shrink:0;
+  height:44px;
+  background:rgba(10,10,15,.97);
+  border-bottom:1px solid rgba(212,168,67,.2);
+  display:flex;
+  align-items:center;
+  padding:0 10px;
+  gap:0;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+#topbar::-webkit-scrollbar{display:none}
+.tb-brand{
+  font-family:'Playfair Display',serif;
+  font-size:.8rem;font-style:italic;
+  color:var(--shift-gold,#d4a843);
+  padding-right:10px;
+  border-right:1px solid rgba(255,255,255,.15);
+  margin-right:4px;white-space:nowrap;flex-shrink:0;
+}
+.tb-ch{
+  background:none;border:none;
+  color:rgba(255,255,255,.45);
+  font-size:.68rem;padding:0 7px;height:44px;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;
+  border-bottom:2px solid transparent;margin-bottom:-0px;
+  font-family:'Noto Sans KR',sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+.tb-ch.on{color:var(--shift-gold,#d4a843);border-bottom-color:var(--shift-gold,#d4a843);}
+
+/* ── SLIDE STAGE ── */
+#stage{
+  flex:1;
+  overflow:hidden;
+  position:relative;
+  touch-action:pan-y;
+}
+
+/* ── 각 페이지 ── */
+.pg{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  will-change:transform;
+  transition:transform .28s cubic-bezier(.4,0,.2,1);
+  transform:translateX(100%);
+  display:flex;
+  flex-direction:column;
+  padding-top:80px;
+  padding-bottom:56px; /* navbar 높이 */
+}
+.pg.cur{transform:translateX(0);}
+.pg.prev{transform:translateX(-100%);}
+
+/* 배경 타입별 */
+.pg.s-cover   {background:#0a0a0f;}
+.pg.s-ch-open {background:#0f1e35;}
+.pg.s-dark    {background:#0f1e35;}
+.pg.s-concept {background:#f5f3ee;color:#1a1208;}
+.pg.s-qa      {background:#f5f3ee;color:#1a1208;}
+.pg.s-passage {background:#fff;color:#1a1208;}
+.pg.s-back    {background:#0a0a0f;}
+
+/* ── 하단 네비 ── */
+#nav-bar{
+  flex-shrink:0;
+  height:52px;
+  background:rgba(10,10,15,.95);
+  border-top:1px solid rgba(212,168,67,.12);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  gap:10px;
+}
+.nb{
+  background:rgba(212,168,67,.12);
+  border:1px solid rgba(212,168,67,.3);
+  color:var(--shift-gold,#d4a843);
+  width:44px;height:36px;
+  border-radius:20px;
+  font-size:1rem;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  font-family:'JetBrains Mono',monospace;
+}
+.nb:active{background:rgba(212,168,67,.3);}
+#slide-info{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.68rem;color:rgba(255,255,255,.4);
+  text-align:center;flex:1;
+}
+#score-pill{
+  background:rgba(212,168,67,.08);
+  border:1px solid rgba(212,168,67,.2);
+  border-radius:14px;padding:4px 9px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.63rem;color:var(--shift-gold,#d4a843);
+  cursor:pointer;flex-shrink:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ── 진행바 ── */
+#pbar{
+  position:absolute;bottom:52px;left:0;
+  height:2px;background:var(--shift-gold,#d4a843);
+  transition:width .2s;width:1%;z-index:10;
+}
+
+/* ── 비번 오버레이 ── */
+#pw-overlay{
+  position:fixed;inset:0;z-index:9999;
+  background:#0a0a0f;
+  display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+}
+
+/* ── 반응형 ── */
+@media(max-width:640px){
+  .g2,.g3,.g4{grid-template-columns:1fr;}
+  .s-split{grid-template-columns:1fr;}
+  .q-opts2{grid-template-columns:1fr;}
+  .sn-cs-grid{grid-template-columns:1fr 1fr;}
+  .matrix-grid{grid-template-columns:1fr;}
+  .ap-grid{grid-template-columns:1fr;}
+  .cmp-table{font-size:.72rem;} .cmp-table th,.cmp-table td{padding:6px 8px;}
+  .s-concept,.s-dark,.s-qa,.s-passage{padding:80px 14px 16px;}
+  .content-wrap{padding:14px 12px;}
+  .pass-body{font-size:.84rem;}
+  .opt2{font-size:.82rem;padding:11px 12px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+  .cho-title{font-size:1.8rem;}
+  .spectrum{flex-wrap:wrap;height:auto;}
+  .spec-item{flex:0 0 33%;}
+}
+</style>
+</head>
+<body>
+
+<!-- 비번 오버레이 -->
+<div id="pw-overlay" style="flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+  <div style="position:relative;z-index:2;padding:36px 28px;max-width:360px;width:90%;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;font-weight:700;letter-spacing:4px;color:rgba(212,168,67,.45);text-transform:uppercase;margin-bottom:18px;">Phillips Leaders Academy</div>
+    <div style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;font-style:italic;color:#d4a843;line-height:1;">The</div>
+    <div style="font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:#fff;line-height:1;margin-bottom:24px;letter-spacing:-2px;">Shift</div>
+    <div style="width:36px;height:1px;background:rgba(212,168,67,.3);margin:0 auto 20px;"></div>
+    <input id="pw-input" type="password" placeholder="Password" autocomplete="off"
+      style="width:100%;padding:14px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(212,168,67,.35);border-radius:10px;color:#fff;font-size:1.1rem;font-family:'JetBrains Mono',monospace;text-align:center;letter-spacing:6px;outline:none;margin-bottom:12px;-webkit-appearance:none;appearance:none;"
+    />
+    <button id="pw-btn" style="width:100%;padding:14px;background:rgba(212,168,67,.18);border:1px solid rgba(212,168,67,.4);border-radius:10px;color:#d4a843;font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;letter-spacing:2px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;">ENTER</button>
+    <div id="pw-error" style="display:none;margin-top:10px;font-size:.75rem;color:#ef4444;font-family:'JetBrains Mono',monospace;">비밀번호가 올바르지 않습니다</div>
+  </div>
+</div>
+
+<!-- 앱 -->
+<div id="app" style="display:none;">
+  <div id="topbar">
+    <div class="tb-brand">The Shift</div>
+    <button class="tb-ch on" data-n="1">표지</button>
+    <button class="tb-ch" data-n="6">CH1 결속</button>
+    <button class="tb-ch" data-n="21">CH2 Shell</button>
+    <button class="tb-ch" data-n="34">CH3 연결사</button>
+    <button class="tb-ch" data-n="45">CH4 구조</button>
+    <button class="tb-ch" data-n="56">CH5 수사</button>
+    <button class="tb-ch" data-n="67">CH6 담화론</button>
+    <button class="tb-ch" data-n="91">종합</button>
+  </div>
+  <div id="stage">
+<div class="pg s-cover" id="pg1">
+<div class="cover-inner">
+    <div class="cover-eyebrow">Phillips Leaders Academy · 2026</div>
+    <div class="cover-h1">The<br><em>Shift</em></div>
+    <div class="cover-sub">수능 영어 독해 완전 정복 — 담화론 통합판</div>
+    <div class="cover-divider"></div>
+    <div class="cover-pills">
+      <span class="cpill">결속 장치</span>
+      <span class="cpill">Shell Noun</span>
+      <span class="cpill">연결사</span>
+      <span class="cpill">글의 구조</span>
+      <span class="cpill">수사적 장치</span>
+      <span class="cpill active-pill">Metadiscourse ★NEW</span>
+    </div>
+    <div class="cover-pills" style="margin-bottom:20px;">
+      <span class="cpill active-pill">100 슬라이드</span>
+      <span class="cpill active-pill">구어체 해설</span>
+      <span class="cpill active-pill">120+ 실전 문제</span>
+    </div>
+    <div class="cover-footer-line">PLA · THE SHIFT · ENGLISH READING MASTERY</div>
+  </div>
+</div>
+<div class="pg s-dark" id="pg2">
+<div class="s-eyebrow">Philosophy</div>
+  <div class="s-h2" style="font-size:1.6rem;margin-bottom:20px;">왜 "The Shift"인가?</div>
+  <div class="g2" style="gap:16px;flex:1;">
+    <div>
+      <div class="card-dark" style="margin-bottom:10px;">
+        <div class="card-head">Before The Shift</div>
+        <div class="card-title" style="color:rgba(255,255,255,.5);text-decoration:line-through;font-size:.85rem;">단어 암기 → 해석 → 답 찍기</div>
+        <div class="card-body">문장을 하나씩 해석하다 보면 전체 흐름을 놓쳐. 시간은 다 쓰고 정답률은 낮아.</div>
+      </div>
+      <div class="card-dark">
+        <div class="card-head">After The Shift ✦</div>
+        <div class="card-title" style="color:var(--shift-gold2);">구조 파악 → 필자 의도 → 확신</div>
+        <div class="card-body">결속 장치, Shell Noun, 담화 표지를 읽는 순간 필자가 어디로 가는지 보여. 독해가 아니라 <em style="color:var(--shift-gold2)">대화</em>가 돼.</div>
+      </div>
+    </div>
+    <div>
+      <div class="pull-quote dark">"좋은 독자는 문장을 읽는 게 아니라 필자의 목소리를 듣는다."</div>
+      <div style="margin-top:14px;">
+        <div class="hbox hbox-gold" style="font-size:.82rem;">
+          <strong>이 책의 목표:</strong> 영어 텍스트를 6개의 층으로 분해하고, 각 층에서 필자가 남긴 단서를 읽어내는 능력을 기른다.
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:.8rem;color:rgba(255,255,255,.4);">
+        결속 장치(Cohesion) · Shell Noun · 연결사(Connectives) · 글의 구조(Text Structure) · 수사적 장치(Rhetoric) · 담화 표지(Metadiscourse)
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-dark" id="pg3">
+<div class="s-eyebrow">Contents</div>
+  <div class="s-h2" style="margin-bottom:18px;">전체 목차</div>
+  <div class="g2" style="gap:0 24px;">
+    <div>
+      <div class="toc-item" onclick="jumpCh(6)"><div class="toc-num">CH 1</div><div class="toc-ch">결속 장치 — 텍스트를 꿰매는 실</div><div class="toc-pg">S06</div></div>
+      <div class="toc-item" onclick="jumpCh(21)"><div class="toc-num">CH 2</div><div class="toc-ch">Shell Noun — 필자의 평가 렌즈</div><div class="toc-pg">S21</div></div>
+      <div class="toc-item" onclick="jumpCh(34)"><div class="toc-num">CH 3</div><div class="toc-ch">연결사 — 논리의 신호등</div><div class="toc-pg">S34</div></div>
+    </div>
+    <div>
+      <div class="toc-item" onclick="jumpCh(45)"><div class="toc-num">CH 4</div><div class="toc-ch">글의 구조 — 텍스트의 건축</div><div class="toc-pg">S45</div></div>
+      <div class="toc-item" onclick="jumpCh(56)"><div class="toc-num">CH 5</div><div class="toc-ch">수사적 장치 — 설득의 기술</div><div class="toc-pg">S56</div></div>
+      <div class="toc-item" onclick="jumpCh(67)" style="border-color:rgba(212,168,67,.3);"><div class="toc-num" style="color:var(--shift-gold2);">CH 6</div><div class="toc-ch" style="color:var(--shift-gold2);font-weight:700;">Metadiscourse ★ 담화론 신규</div><div class="toc-pg">S67</div></div>
+      <div class="toc-item" onclick="jumpCh(91)"><div class="toc-num">종합</div><div class="toc-ch">통합 전략 &amp; 실전 마스터</div><div class="toc-pg">S91</div></div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg4">
+<div class="s-eyebrow">Framework</div>
+  <div class="s-h2">독해의 <em>6층 구조</em></div>
+  <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
+    <div class="hbox hbox-indigo" style="display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;width:28px;text-align:center;color:#6366f1;">L6</span>
+      <div><strong>Metadiscourse</strong> — 필자의 목소리 (완화·강조·독자 참여·출처 표시)</div>
+    </div>
+    <div class="hbox hbox-purple" style="display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;width:28px;text-align:center;color:#a855f7;">L5</span>
+      <div><strong>수사적 장치</strong> — 설득의 기술 (유추·역설·수사의문·대조대구)</div>
+    </div>
+    <div class="hbox" style="background:#f0fdf4;border-left:3px solid #22c55e;display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;width:28px;text-align:center;color:#16a34a;">L4</span>
+      <div><strong>글의 구조</strong> — 텍스트의 건축 (문제-해결·원인-결과·비교-대조)</div>
+    </div>
+    <div class="hbox hbox-blue" style="display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;width:28px;text-align:center;color:#3b82f6;">L3</span>
+      <div><strong>연결사</strong> — 논리의 신호등 (대조·추가·양보·귀결·요약)</div>
+    </div>
+    <div class="hbox hbox-gold" style="display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;width:28px;text-align:center;color:#d97706;">L2</span>
+      <div><strong>Shell Noun</strong> — 평가의 언어 (assumption·finding·paradox·implication)</div>
+    </div>
+    <div class="hbox hbox-teal" style="display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;width:28px;text-align:center;color:#0d9488;">L1</span>
+      <div><strong>결속 장치</strong> — 텍스트를 꿰매는 실 (this·they·such·the former)</div>
+    </div>
+  </div>
+  <div class="hbox-gold hbox" style="margin-top:10px;font-size:.8rem;">
+    💡 <strong>읽는 순서:</strong> L1(결속)로 지시어를 추적하고 → L2(Shell Noun)로 필자의 평가를 읽고 → L3(연결사)로 흐름을 파악하고 → L4~L6으로 의도를 완성해.
+  </div>
+</div>
+<div class="pg " id="pg5">
+<div class="s-eyebrow" style="font-family:'JetBrains Mono';font-size:.6rem;font-weight:700;letter-spacing:3px;color:rgba(212,168,67,.5);margin-bottom:8px;">How to Use</div>
+  <div style="font-family:'Playfair Display';font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:18px;">이 책 100% 활용법</div>
+  <div class="g2" style="gap:12px;flex:1;">
+    <div>
+      <div class="card-dark" style="margin-bottom:8px;">
+        <div class="card-head">슬라이드 모드 (기본)</div>
+        <div class="card-body">← → 화살표 또는 하단 버튼으로 한 장씩. PPT처럼 집중해서 봐. 수업 시간에 최적.</div>
+      </div>
+      <div class="card-dark">
+        <div class="card-head">스크롤 모드</div>
+        <div class="card-body">하단 [SCROLL] 버튼 클릭. 전체를 한 번에 스크롤하며 복습할 때 사용해.</div>
+      </div>
+    </div>
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.82rem;">
+        <strong>★ 학습 순서 권장:</strong><br>
+        1. 개념 슬라이드를 먼저 읽고<br>
+        2. 지문을 혼자 분석해보고<br>
+        3. 문제 풀고<br>
+        4. 해설 펼쳐서 확인
+      </div>
+      <div class="hbox hbox-teal" style="font-size:.82rem;">
+        <strong>점수 트래커:</strong> 우상단에서 실시간 확인. 클릭하면 초기화.
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-ch-open" id="pg6">
+<div class="cho-bg" style="background:linear-gradient(135deg,#0a1a1a 0%,var(--c1) 100%);">
+    <div class="cho-num">1</div>
+  </div>
+  <div class="cho-content">
+    <div class="cho-badge">Chapter One</div>
+    <div class="cho-title">결속 장치</div>
+    <div class="cho-subtitle">Cohesion Devices — 텍스트를 꿰매는 실</div>
+    <div class="cho-divider" style="background:var(--c1);"></div>
+    <div class="cho-desc">
+      <strong style="color:rgba(255,255,255,.8);">this</strong>가 나오면 멈춰. <strong style="color:rgba(255,255,255,.8);">they</strong>가 나오면 찾아. 이 두 습관만으로도 독해 실력이 달라진다.
+      결속 장치는 텍스트 안의 단어들을 서로 연결해주는 언어적 실이야.
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg7">
+<div class="s-eyebrow">CH1 · Concept</div>
+  <div class="s-h2">결속 장치란? — <em>텍스트를 하나로 묶는 접착제</em></div>
+  <div class="g2" style="gap:14px;margin-top:4px;">
+    <div>
+      <div class="hbox hbox-teal" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>정의:</strong> 앞이나 뒤에 나온 정보를 가리키거나, 반복하거나, 대체하는 언어적 장치. 
+        독자가 문장들 사이의 <em style="color:#0f766e">논리적 연결</em>을 따라갈 수 있게 해줘.
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c1);">종류 5가지</div>
+        <div class="cb-desc">
+          ① <strong>대명사 조응</strong> — it / they / this / these<br>
+          ② <strong>지시 표현</strong> — the former/latter · such + 명사<br>
+          ③ <strong>대체어</strong> — one/another/the other · so/not<br>
+          ④ <strong>어휘 결속</strong> — 동의어·상위어·반의어 연쇄<br>
+          ⑤ <strong>후방 조응</strong> — This is clear: [뒤 내용]
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.83rem;">
+        <strong>왜 중요한가?</strong><br>
+        결속 장치를 따라가면 필자가 어떤 생각의 흐름으로 텍스트를 짰는지 보여. 
+        지시어를 잘못 추적하면 전체 의미가 뒤집혀.
+      </div>
+      <div class="pass-body" style="font-size:.82rem;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;background:#fafaf8;">
+        Ocean acidification threatens coral reefs.
+        <span class="hl-a">They</span> cover less than 1% of the ocean floor, yet support 25% of all marine species.
+        <span class="hl-b">Such ecosystems</span>, once destroyed, require thousands of years to recover.
+        <span class="hl-c">This loss</span> would represent an irreversible diminishment of Earth's capacity to sustain complex life.
+        <br><br>
+        <span style="font-size:.74rem;color:#666;">
+          ① They = coral reefs (복수 명사) ② Such ecosystems = 산호초 같은 생태계들 (범주화) ③ This loss = 앞 전체를 "손실"로 평가
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg8">
+<div class="s-eyebrow">CH1 · Core Concept</div>
+  <div class="s-h2"><em>this</em> vs <em>it</em> — 가장 자주 틀리는 구분</div>
+  <table class="cmp-table" style="margin-top:8px;">
+    <tr>
+      <th></th><th style="color:var(--c1);">this</th><th style="color:var(--shift-slate);">it</th>
+    </tr>
+    <tr>
+      <td><strong>뉘앙스</strong></td>
+      <td>강조·논평 도입. "이것!" 하고 주목시킴</td>
+      <td>중립적 지시. 그냥 앞 명사를 받아</td>
+    </tr>
+    <tr>
+      <td><strong>기능</strong></td>
+      <td>앞 절·문장 전체를 받아 새 논점 도입</td>
+      <td>앞 명사(단수)를 받아 계속 설명</td>
+    </tr>
+    <tr>
+      <td><strong>신호</strong></td>
+      <td>뒤에 평가·결론·비판이 따라옴</td>
+      <td>뒤에 추가 설명·정의가 따라옴</td>
+    </tr>
+    <tr>
+      <td><strong>예시</strong></td>
+      <td><em>The ocean absorbs CO₂. <span class="hl-a">This process</span> has a serious side effect.</em></td>
+      <td><em>The UHI effect exists. <span class="hl-c">It</span> occurs because concrete absorbs heat.</em></td>
+    </tr>
+  </table>
+  <div class="hbox hbox-gold" style="margin-top:10px;font-size:.83rem;">
+    <strong>🎯 시험 적용:</strong> "this + 명사" = 앞 내용을 포장하며 논평 추가. 빈칸 앞뒤에 <em>this</em>가 있으면 앞 문장 전체가 빈칸의 내용이야.
+  </div>
+</div>
+<div class="pg s-concept" id="pg9">
+<div class="s-eyebrow">CH1 · Core Concept</div>
+  <div class="s-h2">the former / the latter — <em>딱 2개일 때만</em></div>
+  <div class="g2" style="gap:14px;margin-top:6px;">
+    <div>
+      <div class="hbox hbox-blue" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>공식:</strong> 앞에서 A and B로 2개를 제시한 경우에만 사용 가능.<br>
+        → <code>the former</code> = 먼저 나온 것 (A)<br>
+        → <code>the latter</code> = 나중에 나온 것 (B)
+      </div>
+      <div class="hbox hbox-red" style="font-size:.83rem;">
+        <strong>⚠️ 3개 이상이면 사용 불가!</strong><br>
+        3개: one / another / the third (또는 the other)<br>
+        여럿: some / others / the rest
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.82rem;background:#fafaf8;border-radius:8px;padding:14px;border:1px solid #e5e7eb;">
+        Psychologists distinguish between <span class="hl-a">shallow processing</span> and <span class="hl-b">deep processing</span>.<br><br>
+        <span class="hl-a">The former</span> involves registering surface features without connecting to existing knowledge.<br>
+        <span class="hl-b">The latter</span> requires active engagement — relating new information to prior knowledge.
+        <br><br>
+        <span style="font-size:.74rem;color:#888;">the former = shallow processing / the latter = deep processing (나열 순서 = former/latter 순서!)</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg10">
+<div class="s-eyebrow">CH1 · Core Concept</div>
+  <div class="s-h2"><em>such</em> + 명사 — "그런 종류의" 범주화</div>
+  <div class="g2" style="gap:14px;margin-top:6px;">
+    <div>
+      <div class="concept-box" style="margin-bottom:8px;">
+        <div class="cb-label" style="color:var(--c1);">such의 기능</div>
+        <div class="cb-desc">
+          앞에서 나열·설명한 것들을 "그런 종류의(such)"로 <strong>범주화</strong>해서 받아.<br><br>
+          단순히 앞 명사를 가리키는 게 아니라, <em>"이런 종류의 것들 전체"</em>를 포괄해.
+        </div>
+      </div>
+      <div class="hbox hbox-teal" style="font-size:.83rem;">
+        <strong>비교:</strong><br>
+        <code>they</code> = 앞에서 언급한 구체적 대상들<br>
+        <code>such + 명사</code> = 그런 종류의 것들 일반
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.82rem;background:#fafaf8;border-radius:8px;padding:14px;border:1px solid #e5e7eb;">
+        Coral reefs support 25% of all marine species.<br>
+        <span class="hl-a">Such ecosystems</span>, once destroyed, require thousands of years to recover.<br><br>
+        Drip irrigation, greywater recycling, and permeable pavements can reduce water waste.<br>
+        <span class="hl-b">Such measures</span> alone cannot solve the crisis without governance reform.<br><br>
+        <span style="font-size:.74rem;color:#888;">① Such ecosystems = 산호초처럼 생물다양성 높은 생태계들 전반<br>② Such measures = 앞에 나열된 기술적 해결책들 전반</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg11">
+<div class="s-eyebrow">CH1 · Core Concept</div>
+  <div class="s-h2">대체어 패턴 — <em>개수</em>가 핵심이다</div>
+  <div style="margin-top:8px;">
+    <table class="cmp-table">
+      <tr><th>전체 개수</th><th>패턴</th><th>예시</th></tr>
+      <tr><td><strong>2개</strong></td><td><code>one … the other</code></td><td>Two monkeys: one got grapes, <em>the other</em> got cucumber.</td></tr>
+      <tr><td><strong>3개</strong></td><td><code>one … another … the third/other</code></td><td>Three strategies: <em>one</em> is A, <em>another</em> is B, <em>the third</em> is C.</td></tr>
+      <tr><td><strong>여럿(불특정)</strong></td><td><code>some … others</code></td><td><em>Some</em> artists embraced AI; <em>others</em> resisted.</td></tr>
+      <tr><td><strong>여럿+나머지</strong></td><td><code>some … others … the rest</code></td><td><em>Some</em> left; <em>others</em> stayed; <em>the rest</em> were undecided.</td></tr>
+    </table>
+    <div class="hbox hbox-gold" style="margin-top:10px;font-size:.83rem;">
+      <strong>시험 포인트:</strong> 대체어 패턴 문제는 항상 "전체 개수가 몇 개로 명시됐는가?"를 먼저 확인해. 
+      "Two strategies" → one/the other. "Three strategies" → one/another/the third.
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg12">
+<div class="s-eyebrow">CH1 · Core Concept</div>
+  <div class="s-h2">콤마 + which — <em>앞 절 전체</em>를 받는다</div>
+  <div class="g2" style="gap:14px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-blue" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>일반 which:</strong> 앞 명사 수식<br>
+        "The book <em>which I read</em> was interesting." → which = the book
+      </div>
+      <div class="hbox hbox-red" style="font-size:.84rem;">
+        <strong>콤마+which:</strong> 앞 절 전체 = 선행사<br>
+        "Users scroll rapidly<em>, which prevents</em> sustained attention."<br>
+        → which = "users scroll rapidly"라는 사실 전체
+      </div>
+      <div class="hbox hbox-gold" style="font-size:.83rem;margin-top:8px;">
+        <strong>핵심 규칙:</strong> 콤마(,) 뒤의 which는 앞 절 전체를 받아 "그리고 그것이..." 또는 "그 결과..."의 의미.
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.82rem;background:#fafaf8;border-radius:8px;padding:14px;border:1px solid #e5e7eb;">
+        Social media encourages shallow processing — users scroll rapidly through content,
+        <span class="hl-a">, which</span> prevents the sustained attention necessary for deep encoding.<br><br>
+        Cities continue radiating stored heat at night,
+        <span class="hl-b">, which</span> has serious consequences for public health.<br><br>
+        <span style="font-size:.74rem;color:#888;">
+          ① which = "users scroll rapidly" 전체 (콘텐츠가 막는 게 아님!)<br>
+          ② which = "도시가 밤에도 열을 방출한다" 전체
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg13">
+<div class="s-eyebrow">CH1 · Core Concept</div>
+  <div class="s-h2">so / not — 명제 대체어</div>
+  <div class="g2" style="gap:14px;margin-top:8px;">
+    <div>
+      <div class="concept-box" style="margin-bottom:8px;">
+        <div class="cb-label" style="color:var(--c1);">so = 앞 절 명제 긍정</div>
+        <div class="cb-desc">
+          believe <strong>so</strong> / think <strong>so</strong> / hope <strong>so</strong><br>
+          = "그렇다고 믿는다/생각한다/바란다"<br><br>
+          <em>"Do we feel what others feel? Neurologists believe <strong>so</strong>."</em><br>
+          → so = "우리가 타인의 감정을 느낀다"
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--shift-red);">not = 앞 절 명제 부정</div>
+        <div class="cb-desc">
+          believe <strong>not</strong> / think <strong>not</strong><br>
+          = "그렇지 않다고 믿는다/생각한다"
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.83rem;">
+        <strong>If so / If not:</strong><br>
+        <code>If so</code> = "만약 앞에서 말한 것이 사실이라면"<br>
+        <code>If not</code> = "만약 그렇지 않다면"
+      </div>
+      <div class="pass-body" style="font-size:.82rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        Empathy involves multiple systems that work together in ways only partially understood.
+        <span class="hl-a">If so</span>, the challenge is not to explain empathy but to explain how these systems integrate.
+        <br><br>
+        <span style="font-size:.74rem;color:#888;">If so = "만약 공감이 여러 시스템의 복잡한 통합이라면" (앞 문장 전체를 조건으로 받음)</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg14">
+<div class="s-eyebrow">CH1 · Core Concept</div>
+  <div class="s-h2">후방 조응 <em>Cataphora</em> — this가 뒤를 가리킬 때</div>
+  <div class="g2" style="gap:14px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-teal" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>일반 조응 (anaphora):</strong> this/they → 앞 내용을 받음 (더 흔함)
+      </div>
+      <div class="hbox hbox-indigo" style="font-size:.84rem;">
+        <strong>후방 조응 (cataphora):</strong> this → 뒤에 나올 내용을 예고<br>
+        패턴: <code>This is [형용사]: [내용]</code><br>
+        또는: <code>This [명사] is [형용사]: [내용]</code>
+      </div>
+      <div class="concept-box" style="margin-top:8px;">
+        <div class="cb-label" style="color:var(--c6);">후방 조응 신호</div>
+        <div class="cb-desc">
+          <strong>This much is certain:</strong> [뒤 내용]<br>
+          <strong>This is clear:</strong> [뒤 내용]<br>
+          <strong>The paradox is this:</strong> [뒤 내용]<br>
+          콜론(:) 또는 대시(—) 뒤에 실제 내용이 와.
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.82rem;background:#fafaf8;border-radius:8px;padding:14px;border:1px solid #e5e7eb;">
+        Others remain cautious about reducing empathy to mirror neurons.
+        <br><br>
+        <span class="hl-a">This much is certain</span>: empathy involves multiple systems — emotional, cognitive, and motivational — that work together in ways that remain only partially understood.
+        <br><br>
+        <span style="font-size:.74rem;color:#888;">
+          This = 뒤에 나오는 "empathy involves multiple systems..."를 예고.<br>
+          콜론(:) 이후가 this의 내용 = <strong>후방 조응</strong>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg15">
+<div class="s-eyebrow">CH1 · Core Concept</div>
+  <div class="s-h2">어휘 결속 — <em>반복 없이 이어지는</em> 5가지 방법</div>
+  <div style="margin-top:8px;display:flex;flex-direction:column;gap:7px;">
+    <div class="hbox hbox-teal" style="font-size:.82rem;">
+      <strong>① 반복 (Repetition):</strong> 같은 단어를 그대로 반복 — water…water. 강조 효과.
+    </div>
+    <div class="hbox hbox-blue" style="font-size:.82rem;">
+      <strong>② 유의어 (Synonym):</strong> 같은 의미의 다른 단어 — strategies…approaches / water…liquid
+    </div>
+    <div class="hbox hbox-gold" style="font-size:.82rem;">
+      <strong>③ 상위어 (Superordinate):</strong> 더 넓은 개념으로 포괄 — rivers, lakes, groundwater → water sources
+    </div>
+    <div class="hbox hbox-purple" style="font-size:.82rem;">
+      <strong>④ 반의어 (Antonym):</strong> 대조를 통한 결속 — abundance ↔ scarcity / theory ↔ practice
+    </div>
+    <div class="hbox hbox-red" style="font-size:.82rem;">
+      <strong>⑤ 연어 (Collocation):</strong> 자주 함께 쓰이는 단어 쌍 — water: flow, drought, supply, consumption
+    </div>
+  </div>
+  <div class="hbox hbox-gold" style="margin-top:8px;font-size:.82rem;">
+    <strong>시험 포인트:</strong> "the resource" "the phenomenon" "such systems"처럼 정관사 <em>the</em>가 붙은 명사도 어휘 결속의 일종이야. 독자가 이미 어떤 것인지 안다는 신호.
+  </div>
+</div>
+<div class="pg s-passage" id="pg16">
+<div class="pass-header">
+    <div class="pass-num" style="background:var(--c1);">1</div>
+    <div>
+      <div class="pass-title">해양 산성화 — this / such / they 연쇄</div>
+      <div class="pass-tags">
+        <span class="ptag ptag-a">this + Shell Noun</span>
+        <span class="ptag ptag-b">such + 범주화</span>
+        <span class="ptag ptag-c">they 추적</span>
+      </div>
+    </div>
+  </div>
+  <div class="pass-tip">
+    💡 <span class="hl-a">파란 표시</span> = this·they 계열 | <span class="hl-b">보라 표시</span> = such 계열 | <span class="hl-c">주황 표시</span> = which/so 계열<br>
+    각 표시 아래 "무엇을 가리키는지" 생각하면서 읽어봐!
+  </div>
+  <div class="pass-body">
+    The ocean absorbs roughly 30% of all carbon dioxide released into the atmosphere.
+    <span class="hl-a">This process</span> — while critical in slowing atmospheric warming — has a serious side effect:
+    when CO₂ dissolves in seawater, it forms carbonic acid.
+    <span class="hl-a">This acidification</span> lowers the pH of the ocean, making it harder for corals and molluscs
+    to build their calcium carbonate skeletons.
+    Coral reefs, <span class="hl-c">, which</span> cover less than 1% of the ocean floor, support 25% of all marine species.
+    <span class="hl-a">They</span> are sometimes called "the rainforests of the sea."
+    <span class="hl-b">Such ecosystems</span>, once destroyed, require thousands of years to recover.
+    <span class="hl-a">This loss</span> would represent an irreversible diminishment of the planet's capacity to sustain complex life.
+  </div>
+  <div style="margin-top:10px;font-size:.78rem;color:#666;display:flex;gap:16px;flex-wrap:wrap;">
+    <span>① This process = <em>바다가 CO₂ 30%를 흡수하는 과정</em></span>
+    <span>② This acidification = <em>CO₂→탄산 형성 과정</em></span>
+    <span>③ ,which = <em>앞 절 전체</em></span>
+    <span>④ They = <em>coral reefs</em></span>
+    <span>⑤ Such ecosystems = <em>산호초처럼 다양성 높은 생태계들</em></span>
+    <span>⑥ This loss = <em>앞 사실 전체를 "손실"로 평가</em></span>
+  </div>
+</div>
+<div class="pg s-passage" id="pg17">
+<div class="pass-header">
+    <div class="pass-num" style="background:var(--c1);">2</div>
+    <div>
+      <div class="pass-title">집단 지성 — this/they + 어휘 결속 연쇄</div>
+      <div class="pass-tags">
+        <span class="ptag ptag-a">this pattern</span>
+        <span class="ptag ptag-b">어휘 결속</span>
+        <span class="ptag ptag-d">후방 조응</span>
+      </div>
+    </div>
+  </div>
+  <div class="pass-tip">
+    💡 <strong>어휘 결속 추적 과제:</strong> 본문에서 "collective intelligence → crowds → herding → such failures"로 이어지는 어휘 결속 연쇄를 찾아봐!
+  </div>
+  <div class="pass-body">
+    Crowds are not always wise. The popular concept of "collective intelligence" holds only under specific conditions.
+    For <span class="hl-b">this</span> to function, group members must form judgments independently.
+    When people know what others think before forming their own opinion —
+    as in social media, financial markets, and polling —
+    <span class="hl-a">the conditions</span> for collective intelligence collapse.
+    What emerges instead is herding behaviour, in which <span class="hl-c">the crowd</span> converges on whatever view gains early traction.
+    <span class="hl-b">Such failures</span> — financial bubbles, mass panics, harmful social norms —
+    all reflect <span class="hl-a">this failure mode</span> of collective intelligence when independence is absent.
+    True collective wisdom requires not just many minds but many <span class="hl-d">independent</span> minds.
+  </div>
+  <div style="margin-top:8px;font-size:.78rem;color:#666;display:flex;gap:14px;flex-wrap:wrap;">
+    <span>this (for this to function) = <em>collective intelligence</em></span>
+    <span>Such failures = <em>앞 결과들 범주화</em></span>
+    <span>this failure mode = <em>독립성 없는 집단 판단</em></span>
+    <span>어휘 결속: intelligence→crowd→herding→failures→mode</span>
+  </div>
+</div>
+<div class="pg s-qa" id="pg18">
+<div class="qa-title">CH1 · Practice A — 결속 장치 추론</div>
+  <div class="q-block">
+    <div class="q-stem2">
+      <strong>1.</strong> "They are sometimes called 'the rainforests of the sea'"에서 They가 가리키는 것은?
+    </div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q18_1')">① marine species</div>
+      <div class="opt2" onclick="chk(this,true,'q18_1')">② Coral reefs</div>
+      <div class="opt2" onclick="chk(this,false,'q18_1')">③ calcium carbonate skeletons</div>
+      <div class="opt2" onclick="chk(this,false,'q18_1')">④ the ocean floor</div>
+    </div>
+    <div class="q-exp2" id="q18_1">They = 복수 → 앞 문장 주어 "Coral reefs" 확인. marine species도 복수지만 "우림이라 불리는" 것은 산호초야. 맥락 확인 필수!</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2">
+      <strong>2.</strong> "This acidification lowers the pH..."에서 This acidification이 가리키는 것은?
+    </div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q18_2')">① 대기 중 이산화탄소의 증가</div>
+      <div class="opt2" onclick="chk(this,true,'q18_2')">② CO₂가 바닷물에 녹아 탄산을 형성해 pH를 낮추는 과정</div>
+      <div class="opt2" onclick="chk(this,false,'q18_2')">③ 산호초가 파괴되는 현상</div>
+      <div class="opt2" onclick="chk(this,false,'q18_2')">④ 탄산칼슘 껍질이 약해지는 것</div>
+    </div>
+    <div class="q-exp2" id="q18_2">acidification = "산성화"라는 Shell Noun이 앞 문장 전체(CO₂ → 탄산 형성)를 포장. 탄산칼슘 약화는 결과이지 acidification 자체가 아님!</div>
+  </div>
+</div>
+<div class="pg s-qa" id="pg19">
+<div class="qa-title">CH1 · Practice B — 결속 장치 추론</div>
+  <div class="q-block">
+    <div class="q-stem2">
+      <strong>3.</strong> "Three strategies have been proposed: One is…Another is…The third is…" 패턴을 사용한 이유는?
+    </div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q19_1')">① 세 전략이 순서대로 중요하기 때문에</div>
+      <div class="opt2" onclick="chk(this,true,'q19_1')">② "Three"로 개수가 명시됐기 때문에</div>
+      <div class="opt2" onclick="chk(this,false,'q19_1')">③ 각 전략이 서로 다르기 때문에</div>
+      <div class="opt2" onclick="chk(this,false,'q19_1')">④ 세 번째가 가장 중요하기 때문에</div>
+    </div>
+    <div class="q-exp2" id="q19_1">대체어 패턴 선택 기준 = 전체 개수. "Three" → one/another/the third. "Two" → one/the other. "Some" → some/others.</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2">
+      <strong>4.</strong> "This much is certain: empathy involves multiple systems…"에서 This가 수행하는 조응 방식은?
+    </div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q19_2')">① 앞 문장 전체를 받는 일반 조응</div>
+      <div class="opt2" onclick="chk(this,false,'q19_2')">② 앞 명사 단수를 받는 중립적 지시</div>
+      <div class="opt2" onclick="chk(this,true,'q19_2')">③ 뒤에 나올 내용을 예고하는 후방 조응(cataphora)</div>
+      <div class="opt2" onclick="chk(this,false,'q19_2')">④ 유의어 결속</div>
+    </div>
+    <div class="q-exp2" id="q19_2">후방 조응! "This much is certain: [내용]" — 콜론 뒤가 This의 내용. This가 뒤에 나오는 "empathy involves multiple systems"를 미리 예고함.</div>
+  </div>
+</div>
+<div class="pg s-dark" id="pg20">
+<div class="s-eyebrow" style="font-family:'JetBrains Mono';font-size:.6rem;font-weight:700;letter-spacing:3px;color:rgba(26,107,107,.8);margin-bottom:8px;">CH1 · Master Checklist</div>
+  <div style="font-family:'Playfair Display';font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:16px;">결속 장치 완전 정복 체크리스트</div>
+  <div class="g2" style="gap:14px;">
+    <ul class="checklist dark" style="font-size:.82rem;">
+      <li>this = 앞 절 전체 포장 + 논평 도입</li>
+      <li>it = 앞 명사 중립 지시</li>
+      <li>the former/latter = 반드시 2개만</li>
+      <li>such + 명사 = 범주화 (그런 종류의 전체)</li>
+      <li>콤마+which = 앞 절 전체가 선행사</li>
+    </ul>
+    <ul class="checklist dark" style="font-size:.82rem;">
+      <li>so = 앞 명제 긍정 / not = 부정</li>
+      <li>후방 조응: "This is [adj]: [내용]"</li>
+      <li>어휘 결속: 동의어·상위어·반의어·연어</li>
+      <li>they 추적: 수(단/복수)로 선행사 좁히기</li>
+      <li>대체어 패턴: 개수 명시 → 패턴 결정</li>
+    </ul>
+  </div>
+</div>
+<div class="pg s-ch-open" id="pg21">
+<div class="cho-bg" style="background:linear-gradient(135deg,#1a0a2e 0%,var(--c2) 100%);">
+    <div class="cho-num">2</div>
+  </div>
+  <div class="cho-content">
+    <div class="cho-badge">Chapter Two</div>
+    <div class="cho-title">Shell Noun</div>
+    <div class="cho-subtitle">필자의 평가 렌즈 — 같은 사실, 다른 프레임</div>
+    <div class="cho-divider" style="background:var(--c2);"></div>
+    <div class="cho-desc">
+      같은 연구 결과를 <strong style="color:rgba(255,255,255,.8);">finding</strong>으로 포장하면 신뢰할 발견이 되고, <strong style="color:rgba(255,255,255,.8);">assumption</strong>으로 포장하면 검증되지 않은 전제가 돼. 
+      Shell Noun은 필자가 앞 내용에 내리는 <em style="color:var(--shift-gold2)">판결</em>이야.
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg22">
+<div class="s-eyebrow">CH2 · Concept</div>
+  <div class="s-h2">Shell Noun — <em>빈 껍데기가 채워지는 순간</em></div>
+  <div class="g2" style="gap:14px;margin-top:6px;">
+    <div>
+      <div class="hbox hbox-purple" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>정의:</strong> 앞(또는 뒤)에 나오는 내용을 하나의 명사로 포장하면서 동시에 <em style="color:#6b21a8">평가 방향</em>을 담는 명사.
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c2);">작동 방식</div>
+        <div class="cb-desc">
+          ① 앞 문장 = 사실·현상·주장<br>
+          ② Shell Noun = 그것을 포장 + 평가<br>
+          ③ 이후 = 평가를 바탕으로 논의 계속<br><br>
+          핵심: 같은 사실도 어떤 Shell Noun으로 포장하느냐에 따라 긍정/부정/중립/역설이 됨
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.82rem;background:#fafaf8;border-radius:8px;padding:14px;border:1px solid #e5e7eb;">
+        <strong>같은 사실, 다른 포장:</strong><br><br>
+        "유기농이 영양이 더 많다" →<br>
+        <span class="hl-b">This assumption</span> has been overturned... (가정 = 검증 안 됨 → 비판)<br><br>
+        "메타분석이 차이가 없다고 밝혔다" →<br>
+        <span class="hl-d">This finding</span> challenges the popular belief... (발견 = 신뢰 가능 → 긍정)<br><br>
+        <span style="font-size:.74rem;color:#888;">같은 연구 결과인데 assumption이냐 finding이냐에 따라 신뢰도가 완전히 달라져.</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg23">
+<div class="s-eyebrow">CH2 · Core Concept</div>
+  <div class="s-h2">Shell Noun <em>평가 방향 4분류</em></div>
+  <div class="g4" style="gap:8px;margin-top:8px;">
+    <div class="card" style="border-top:3px solid #ef4444;">
+      <div class="card-head" style="color:#ef4444;">🔴 부정적</div>
+      <div class="card-body" style="font-size:.78rem;line-height:1.7;">
+        problem · challenge · concern · obstacle · risk · failure · crisis · threat · limitation · misconception · assumption (검증 안 됨)
+      </div>
+    </div>
+    <div class="card" style="border-top:3px solid #22c55e;">
+      <div class="card-head" style="color:#16a34a;">🟢 긍정적</div>
+      <div class="card-body" style="font-size:.78rem;line-height:1.7;">
+        finding · insight · achievement · breakthrough · solution · benefit · progress · evidence · success · strength
+      </div>
+    </div>
+    <div class="card" style="border-top:3px solid #6b7280;">
+      <div class="card-head" style="color:#374151;">⚪ 중립적</div>
+      <div class="card-body" style="font-size:.78rem;line-height:1.7;">
+        trend · phenomenon · pattern · shift · process · approach · practice · claim · notion · observation · development
+      </div>
+    </div>
+    <div class="card" style="border-top:3px solid #eab308;">
+      <div class="card-head" style="color:#854d0e;">🟡 역설적</div>
+      <div class="card-body" style="font-size:.78rem;line-height:1.7;">
+        paradox · irony · contradiction · tension · dilemma · anomaly
+      </div>
+    </div>
+  </div>
+  <div class="hbox hbox-gold" style="margin-top:10px;font-size:.82rem;">
+    <strong>💡 수식어가 방향을 확정해:</strong> "troubling paradox" (부정화) · "genuine achievement" (긍정화) · "mixed results" (중립화) · "striking finding" (긍정 강화)
+  </div>
+</div>
+<div class="pg s-concept" id="pg24">
+<div class="s-eyebrow">CH2 · Core Concept</div>
+  <div class="s-h2">assumption · finding · evidence — <em>과학 텍스트의 핵심 3종</em></div>
+  <table class="cmp-table" style="margin-top:8px;">
+    <tr><th>Shell Noun</th><th>뉘앙스</th><th>전형적 문맥</th><th>수식어 패턴</th></tr>
+    <tr>
+      <td><strong class="hl-b" style="background:none;padding:0;color:#991b1b;">assumption</strong></td>
+      <td>검증 안 된 전제. 틀릴 수 있음을 암시</td>
+      <td>"overturned / challenged / questioned"</td>
+      <td>popular / widespread / common</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#166534;">finding</strong></td>
+      <td>연구로 밝혀진 발견. 신뢰 가능</td>
+      <td>"confirms / supports / demonstrates"</td>
+      <td>striking / key / recent / consistent</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#1e40af;">evidence</strong></td>
+      <td>특정 주장을 뒷받침하는 증거. 중립~긍정</td>
+      <td>"supports / provides / lacks"</td>
+      <td>empirical / substantial / compelling / conflicting</td>
+    </tr>
+  </table>
+  <div class="hbox hbox-gold" style="margin-top:10px;font-size:.83rem;">
+    <strong>빈칸 전략:</strong> "overturned / challenged" 뒤 빈칸 → assumption/claim/misconception. "demonstrates / confirms" 뒤 빈칸 → finding/evidence/proof.
+  </div>
+</div>
+<div class="pg s-concept" id="pg25">
+<div class="s-eyebrow">CH2 · Core Concept</div>
+  <div class="s-h2">paradox vs irony — <em>역설의 두 가지 맛</em></div>
+  <div class="g2" style="gap:14px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-indigo" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>paradox (역설):</strong><br>
+        논리적 모순. "A이면서 not-A". 더 원리적·추상적.<br><br>
+        "designed to <em>liberate</em> information → became an instrument of its <em>distortion</em>"<br>
+        = 자유화 목적 → 왜곡 도구 = 논리적 역설
+      </div>
+      <div class="hbox hbox-purple" style="font-size:.84rem;">
+        <strong>irony (아이러니):</strong><br>
+        상황적 모순. 의도와 결과의 어긋남. 더 구체적·상황적.<br><br>
+        "공공 예술을 지원해야 할 기관이 → 상업 지표로 평가한다"<br>
+        = 목적과 행동의 모순 = 상황 아이러니
+      </div>
+    </div>
+    <div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c2);">역설형 구조 공식</div>
+        <div class="cb-desc">
+          <strong>paradox:</strong> "A를 위해 설계됐는데 → not-A가 됐다"<br>
+          <strong>irony:</strong> "X를 해야 할 기관/사람이 → 오히려 not-X를 한다"<br><br>
+          <strong>tension / dilemma:</strong> 두 가지 좋은 것 또는 두 가지 나쁜 것 사이에서 선택이 어려운 상태
+        </div>
+        <div class="cb-example" style="border-color:var(--c2);">
+          "a troubling paradox: technologies designed to liberate information have become instruments of its distortion." — Internet &amp; Democracy
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg26">
+<div class="s-eyebrow">CH2 · Core Concept</div>
+  <div class="s-h2">consequence · implication · outcome — <em>"결과"를 나타내는 3형제</em></div>
+  <table class="cmp-table" style="margin-top:8px;">
+    <tr><th>Shell Noun</th><th>뉘앙스</th><th>주로 사용되는 맥락</th></tr>
+    <tr>
+      <td><strong style="color:#991b1b;">consequence</strong></td>
+      <td>결과 (주로 부정적). 예상치 못한 나쁜 결과.</td>
+      <td>"carries profound and unanticipated consequences" — 수명 연장의 사회적 문제</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#1e40af;">implication</strong></td>
+      <td>함의·시사점. 논리적으로 도출되는 더 넓은 의미. 추상적·지적.</td>
+      <td>"The broader implication is that societies must rethink..." — 정책 시사점</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#374151;">outcome</strong></td>
+      <td>결과·산출 (중립적). "일이 어떻게 됐다".</td>
+      <td>"The outcomes were mixed." — 재생 사업의 혼재된 결과</td>
+    </tr>
+  </table>
+  <div class="hbox hbox-gold" style="margin-top:10px;font-size:.83rem;">
+    <strong>구분 핵심:</strong> consequence = 구체적 나쁜 결과 / implication = 그것들이 시사하는 더 넓은 의미 / outcome = 어떻게 됐는지 중립적 서술
+  </div>
+</div>
+<div class="pg s-concept" id="pg27">
+<div class="s-eyebrow">CH2 · Core Concept</div>
+  <div class="s-h2">논증 Shell Noun — <em>찬반이 있는 글의 뼈대</em></div>
+  <div class="g2" style="gap:14px;margin-top:8px;">
+    <div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="hbox hbox-blue" style="font-size:.82rem;"><strong>claim / argument</strong> — 주장 (검증 전, 가치 판단 포함)</div>
+        <div class="hbox hbox-green" style="font-size:.82rem;"><strong>evidence / proof</strong> — 증거 (객관적, 사실 기반)</div>
+        <div class="hbox hbox-red" style="font-size:.82rem;"><strong>counterargument / objection</strong> — 반론</div>
+        <div class="hbox hbox-gold" style="font-size:.82rem;"><strong>implication</strong> — 논쟁의 시사점 (결론 도출)</div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.8rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>자유무역 논쟁 예시:</strong><br><br>
+        Proponents make a compelling <span class="hl-a">argument</span>: specialisation allows more efficient production.<br>
+        The empirical <span class="hl-d">evidence</span> for aggregate gains is robust.<br>
+        Critics mount a powerful <span class="hl-e">counterargument</span>: gains are unevenly distributed.<br>
+        The <span class="hl-b">implication</span> is not that free trade should be abandoned but that redistribution mechanisms have been inadequate.<br><br>
+        <span style="font-size:.73rem;color:#888;">argument→evidence→counterargument→implication = 찬반 논증 표준 구조</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg28">
+<div class="s-eyebrow">CH2 · Advanced</div>
+  <div class="s-h2">Shell Noun <em>연쇄</em> — 논리의 흐름이 보인다</div>
+  <div class="hbox hbox-purple" style="margin-top:6px;margin-bottom:12px;font-size:.83rem;">
+    <strong>핵심 스킬:</strong> Shell Noun만 순서대로 나열해봐. 그게 글의 논리 지도야.
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px;">
+    <div class="flow" style="font-size:.82rem;">
+      <span class="hl-e" style="font-weight:700;">assumption</span><span class="flow-arrow">→</span>
+      <span class="hl-d" style="font-weight:700;">finding</span><span class="flow-arrow">→</span>
+      <span class="hl-b" style="font-weight:700;">claim</span><span class="flow-arrow">→</span>
+      <span class="hl-a">assumption (재확인)</span>
+      <span style="font-size:.74rem;color:#888;margin-left:8px;">유기농 식품 논쟁</span>
+    </div>
+    <div class="flow" style="font-size:.82rem;">
+      <span class="hl-e" style="font-weight:700;">notion</span><span class="flow-arrow">→</span>
+      <span class="hl-d" style="font-weight:700;">evidence</span><span class="flow-arrow">→</span>
+      <span class="hl-b" style="font-weight:700;">paradox</span><span class="flow-arrow">→</span>
+      <span class="hl-a">understanding (필요)</span>
+      <span style="font-size:.74rem;color:#888;margin-left:8px;">인터넷과 민주주의</span>
+    </div>
+    <div class="flow" style="font-size:.82rem;">
+      <span class="hl-e" style="font-weight:700;">achievement</span><span class="flow-arrow">→</span>
+      <span class="hl-d" style="font-weight:700;">consequences</span><span class="flow-arrow">→</span>
+      <span class="hl-b" style="font-weight:700;">challenges</span><span class="flow-arrow">→</span>
+      <span class="hl-a">implication</span>
+      <span style="font-size:.74rem;color:#888;margin-left:8px;">수명 연장</span>
+    </div>
+    <div class="flow" style="font-size:.82rem;">
+      <span class="hl-e" style="font-weight:700;">argument</span><span class="flow-arrow">→</span>
+      <span class="hl-d" style="font-weight:700;">evidence</span><span class="flow-arrow">→</span>
+      <span class="hl-b" style="font-weight:700;">counterargument</span><span class="flow-arrow">→</span>
+      <span class="hl-a">failure → implication</span>
+      <span style="font-size:.74rem;color:#888;margin-left:8px;">자유무역</span>
+    </div>
+  </div>
+  <div class="hbox hbox-gold" style="margin-top:10px;font-size:.82rem;">
+    <strong>훈련법:</strong> 지문을 읽으면서 this/that/such 뒤에 오는 명사만 동그라미 쳐봐. 그 명사들의 평가 방향 변화가 글의 논리 흐름을 그대로 보여줘.
+  </div>
+</div>
+<div class="pg s-qa" id="pg29">
+<div class="qa-title">CH2 · Strategy — Shell Noun 빈칸 선택 4단계</div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+    <div class="hbox hbox-blue" style="font-size:.84rem;"><strong>Step 1 — 발견:</strong> this/that/such 뒤의 명사 위치 확인</div>
+    <div class="hbox hbox-teal" style="font-size:.84rem;"><strong>Step 2 — 앞 내용 파악:</strong> "어떤 사실/현상/주장을 포장하려는가?"</div>
+    <div class="hbox hbox-purple" style="font-size:.84rem;"><strong>Step 3 — 방향 판단:</strong> 뒤 문장의 동사/형용사가 긍정("supports/confirms") vs 부정("challenges/fails") vs 역설("ironically/paradoxically")</div>
+    <div class="hbox hbox-gold" style="font-size:.84rem;"><strong>Step 4 — 대입 테스트:</strong> 선택한 Shell Noun을 넣었을 때 앞뒤 문장과 의미적으로 자연스러운가?</div>
+  </div>
+  <div class="q-block" style="margin-top:12px;">
+    <div class="q-stem2"><strong>빠른 퀴즈.</strong> "Critics pointed to a troubling ___: projects displaced the communities they were intended to help." — 빈칸에 가장 적절한 것은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q29_1')">① achievement</div>
+      <div class="opt2" onclick="chk(this,false,'q29_1')">② finding</div>
+      <div class="opt2" onclick="chk(this,true,'q29_1')">③ paradox</div>
+      <div class="opt2" onclick="chk(this,false,'q29_1')">④ evidence</div>
+    </div>
+    <div class="q-exp2" id="q29_1">돕려던 사람들을 오히려 내쫓음 = 의도(help) ↔ 결과(displaced) 모순 = <strong>paradox(역설)</strong>. "troubling"이 부정적 방향 확인.</div>
+  </div>
+</div>
+<div class="pg s-passage" id="pg30">
+<div class="pass-header">
+    <div class="pass-num" style="background:var(--c2);">3</div>
+    <div>
+      <div class="pass-title">인터넷과 민주주의 — notion → evidence → paradox → understanding</div>
+      <div class="pass-tags"><span class="ptag ptag-d">Shell Noun 연쇄</span><span class="ptag ptag-a">paradox 역설</span></div>
+    </div>
+  </div>
+  <div class="pass-tip">💡 notion → evidence → paradox → understanding의 연쇄가 글의 논리 지도야. 각 단어의 평가 방향 변화를 추적해봐!</div>
+  <div class="pass-body">
+    When the internet first became widely accessible, it was accompanied by a compelling
+    <span class="hl-b">①notion</span>: that universal access to information would strengthen democracy.
+    The <span class="hl-d">②evidence</span> of the subsequent three decades has complicated this picture.
+    <span class="hl-a">This evidence</span> shows not only that authoritarian governments have adapted to the digital age
+    but that democracies themselves have been destabilised.
+    The proliferation of misinformation has produced a troubling
+    <span class="hl-b">③paradox</span>: technologies designed to liberate information have become instruments of its distortion.
+    <span class="hl-a">This paradox</span> does not invalidate the original <span class="hl-b">notion</span> entirely.
+    It does demand a more sophisticated <span class="hl-d">④understanding</span> —
+    one that replaces naive optimism with critical engagement.
+  </div>
+  <div style="margin-top:8px;font-size:.76rem;color:#666;display:flex;gap:12px;flex-wrap:wrap;">
+    <span>① notion = 매력적·검증 전 관념</span>
+    <span>② evidence = 신뢰할 증거 (but 복잡함)</span>
+    <span>③ paradox = 논리적 역설 (자유화→왜곡)</span>
+    <span>④ understanding = 정교한 이해 필요 (긍정적 시사)</span>
+  </div>
+</div>
+<div class="pg s-passage" id="pg31">
+<div class="pass-header">
+    <div class="pass-num" style="background:var(--c2);">4</div>
+    <div>
+      <div class="pass-title">CSR(기업사회책임) — shift·gap·claim·tension·accountability</div>
+      <div class="pass-tags"><span class="ptag ptag-d">순서 배열</span><span class="ptag ptag-b">Shell Noun 고난도</span></div>
+    </div>
+  </div>
+  <div class="pass-tip">💡 (A)(B)(C)의 첫 Shell Noun이 순서의 단서야. "This shift"는 무엇을 받고, "this tension"은 어디서 와?</div>
+  <div class="pass-body" style="font-size:.84rem;">
+    <strong>주어진 문장:</strong> The concept of CSR has moved from the margins to the mainstream of business discourse.<br><br>
+    <strong>(A)</strong> This <span class="hl-a">shift</span> reflects genuine change. Firms with strong CSR credentials attract better talent and face less regulatory risk. The <span class="hl-d">evidence</span> for the business case is compelling.<br><br>
+    <strong>(B)</strong> Critics point to a troubling <span class="hl-b">gap</span> between CSR rhetoric and reality. For many companies, it functions as "greenwashing" — a sophisticated <span class="hl-e">strategy</span> for reputation management without meaningful change. This <span class="hl-b">claim</span> is supported by research.<br><br>
+    <strong>(C)</strong> Resolving this <span class="hl-a">tension</span> requires binding regulatory standards — ensuring CSR represents genuine <span class="hl-d">accountability</span> rather than optional reputation management. Without this <span class="hl-a">shift</span>, CSR will function as an <span class="hl-e">obstacle</span> to meaningful reform rather than a pathway.
+  </div>
+</div>
+<div class="pg s-qa" id="pg32">
+<div class="qa-title">CH2 · Practice — Shell Noun 추론</div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>5.</strong> S31에서 주어진 문장 다음 순서로 가장 적절한 것은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,true,'q32_1')">(A) – (B) – (C)</div>
+      <div class="opt2" onclick="chk(this,false,'q32_1')">(B) – (A) – (C)</div>
+      <div class="opt2" onclick="chk(this,false,'q32_1')">(C) – (B) – (A)</div>
+      <div class="opt2" onclick="chk(this,false,'q32_1')">(B) – (C) – (A)</div>
+    </div>
+    <div class="q-exp2" id="q32_1">(A) "This shift" = 주어진 문장의 "주류화"를 받음. → (B) "However" 반론 (gap/claim). → (C) "this tension" = A와 B 사이의 긴장을 받아 해결책. A-B-C.</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>6.</strong> (C)에서 "obstacle"이라는 Shell Noun이 전달하는 의미는?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q32_2')">① CSR이 효과적이다</div>
+      <div class="opt2" onclick="chk(this,true,'q32_2')">② CSR이 실질 없는 진전의 인상을 만들어 실질적 개혁을 방해한다</div>
+      <div class="opt2" onclick="chk(this,false,'q32_2')">③ CSR 비용이 너무 많다</div>
+      <div class="opt2" onclick="chk(this,false,'q32_2')">④ 규제가 CSR보다 낫다</div>
+    </div>
+    <div class="q-exp2" id="q32_2">"obstacle to meaningful reform" = 개혁의 장애물. "impression of progress without the substance" = 실질 없는 진전 인상 → 실질 개혁 압박 감소 → 역설적으로 개혁 방해.</div>
+  </div>
+</div>
+<div class="pg s-dark" id="pg33">
+<div class="s-eyebrow" style="font-family:'JetBrains Mono';font-size:.6rem;font-weight:700;letter-spacing:3px;color:rgba(74,45,110,.8);margin-bottom:8px;">CH2 · Master Checklist</div>
+  <div style="font-family:'Playfair Display';font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:14px;">Shell Noun 완전 정복 체크리스트</div>
+  <div class="g2" style="gap:14px;">
+    <ul class="checklist dark" style="font-size:.82rem;">
+      <li>Shell Noun = 포장 + 평가 방향</li>
+      <li>부정: problem/challenge/assumption</li>
+      <li>긍정: finding/insight/achievement</li>
+      <li>역설: paradox/irony/tension</li>
+      <li>수식어가 평가 방향을 확정해</li>
+    </ul>
+    <ul class="checklist dark" style="font-size:.82rem;">
+      <li>연쇄 읽기: SN만 추출 → 논리 지도</li>
+      <li>consequence vs implication vs outcome</li>
+      <li>claim/argument/counterargument 구분</li>
+      <li>빈칸: 뒤 동사의 긍/부정으로 판단</li>
+      <li>같은 SN 반복시 평가 변화 추적</li>
+    </ul>
+  </div>
+</div>
+<div class="pg s-ch-open" id="pg34">
+<div class="cho-bg" style="background:linear-gradient(135deg,#050e1c 0%,var(--c3) 100%);">
+    <div class="cho-num">3</div>
+  </div>
+  <div class="cho-content">
+    <div class="cho-badge">Chapter Three</div>
+    <div class="cho-title">연결사 흐름</div>
+    <div class="cho-subtitle">Connectives — 논리의 신호등</div>
+    <div class="cho-divider" style="background:var(--c3);"></div>
+    <div class="cho-desc">연결사는 외우는 게 아니야. 앞뒤 문장의 <strong style="color:rgba(255,255,255,.8);">관계</strong>를 파악하면 연결사는 자연스럽게 따라와. 화제가 같은지 다른지, 방향이 같은지 다른지 — 딱 두 가지만 물어봐.</div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg35">
+<div class="s-eyebrow">CH3 · Framework</div>
+  <div class="s-h2">연결사 선택의 <em>2×2 매트릭스</em></div>
+  <div class="g2x2" style="gap:8px;margin-top:8px;flex:1;">
+    <div class="hbox hbox-teal" style="padding:14px;">
+      <div style="font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;margin-bottom:6px;">화제 같음 + 범주 같음</div>
+      <div style="font-size:.8rem;">환언 · 확증 · 추가 · 귀결 · 강조<br><em>in other words / indeed / furthermore / therefore / in fact</em></div>
+    </div>
+    <div class="hbox hbox-blue" style="padding:14px;">
+      <div style="font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;margin-bottom:6px;">화제 다름 + 범주 같음</div>
+      <div style="font-size:.8rem;">비유 · 예시 · 순서<br><em>similarly / for example / first / then / finally</em></div>
+    </div>
+    <div class="hbox hbox-red" style="padding:14px;">
+      <div style="font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;margin-bottom:6px;">화제 같음 + 범주 다름</div>
+      <div style="font-size:.8rem;">대조 · 양보 · 이유<br><em>however / admittedly / because / although</em></div>
+    </div>
+    <div class="hbox hbox-gold" style="padding:14px;">
+      <div style="font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;margin-bottom:6px;">화제 다름 + 범주 다름</div>
+      <div style="font-size:.8rem;">화제 전환 · 시간 병렬<br><em>as for / turning to / meanwhile</em></div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg36">
+<div class="s-eyebrow">CH3 · Core — 대조 계열</div>
+  <div class="s-h2"><em>대조</em> 계열 — 방향을 뒤집는 신호</div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-red" style="margin-bottom:8px;font-size:.83rem;"><strong>However:</strong> 가장 흔한 대조. 앞 내용과 반대 방향으로 전환. 같은 화제, 다른 범주.</div>
+      <div class="hbox hbox-red" style="margin-bottom:8px;font-size:.83rem;"><strong>Whereas / While:</strong> 두 대상의 동시 대조. "A는 X이고, B는 Y이다" 구조.</div>
+      <div class="hbox hbox-red" style="font-size:.83rem;"><strong>By contrast / On the other hand:</strong> 더 강한 대조 강조. 앞 내용과 극명하게 다름.</div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        Nuclear power was once rejected.
+        <span class="hl-e">However</span>, as climate urgency has intensified, experts have revised this view.<br><br>
+        The strong version has been discredited.
+        <span class="hl-e">The weak version</span>, by contrast, has accumulated substantial support.<br><br>
+        <span class="hl-a">Whereas</span> shallow processing registers surface features without engagement,
+        deep processing requires active connection to prior knowledge.
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg37">
+<div class="s-eyebrow">CH3 · Core — 추가 계열</div>
+  <div class="s-h2"><em>추가·확증</em> 계열 — 같은 방향으로 더하기</div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-blue" style="margin-bottom:6px;font-size:.83rem;"><strong>Furthermore / Moreover:</strong> 중요한 추가 정보. "게다가".</div>
+      <div class="hbox hbox-blue" style="margin-bottom:6px;font-size:.83rem;"><strong>Indeed / In fact:</strong> 앞 내용을 더욱 강하게 확증. "실제로 더 나아가..."</div>
+      <div class="hbox hbox-blue" style="font-size:.83rem;"><strong>Similarly / Likewise:</strong> 다른 화제에서 같은 패턴 발견. 유비적 추가.</div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        Nuclear power produces no direct carbon emissions.
+        <span class="hl-a">Furthermore</span>, it generates electricity continuously, unlike solar or wind.<br><br>
+        Vertical farming uses 95% less water than conventional farming.
+        <span class="hl-a">Moreover</span>, because it is climate-controlled, it is insulated from droughts.<br><br>
+        We build faster roads and get more traffic.
+        <span class="hl-b">Similarly</span>, more fuel-efficient engines lead to more fuel consumption.
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg38">
+<div class="s-eyebrow">CH3 · Core — 양보 계열</div>
+  <div class="s-h2"><em>양보</em> 계열 — 인정하되 주장을 유지하는 고급 전략</div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-purple" style="margin-bottom:6px;font-size:.83rem;"><strong>Admittedly / Granted:</strong> "인정하건대" — 반론을 수용하면서도 자신의 주장을 유지. 뒤에 However/But이 따라오는 경우 많음.</div>
+      <div class="hbox hbox-purple" style="font-size:.83rem;"><strong>Although / While / Even though:</strong> 두 사실이 대조적임을 인정하면서 주절의 주장이 더 중요함을 강조.</div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <span class="hl-b">Admittedly</span>, nuclear waste disposal remains unresolved and construction costs are high.
+        These concerns, however, do not automatically outweigh the benefits in a world facing climate crisis.<br><br>
+        <span class="hl-b">Admittedly</span>, using placebos may require withholding information.
+        However, open-label placebos still produce benefits — suggesting mechanisms independent of conscious belief.
+        <br><br>
+        <span style="font-size:.74rem;color:#888;">Admittedly 패턴: "인정 → however → 그래도 내 주장"</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg39">
+<div class="s-eyebrow">CH3 · Core — 귀결 계열</div>
+  <div class="s-h2"><em>귀결·요약</em> 계열 — 논리의 마침표</div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-green" style="margin-bottom:6px;font-size:.83rem;"><strong>Therefore / Thus / Hence / Consequently:</strong> 앞 내용의 논리적 결론. "따라서".</div>
+      <div class="hbox hbox-green" style="margin-bottom:6px;font-size:.83rem;"><strong>In short / In sum / Ultimately / In conclusion:</strong> 글 전체 또는 단락 전체를 요약. 마지막 문장에 자주 등장.</div>
+      <div class="hbox hbox-gold" style="font-size:.83rem;"><strong>시험 포인트:</strong> "In short" 뒤 문장 = 글의 주제문인 경우가 매우 많아!</div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        Next-generation reactor designs promise improved safety.
+        <span class="hl-d">Therefore</span>, the question has become less scientific than political.<br><br>
+        Vertical farming has advantages, but energy costs are substantial.
+        <span class="hl-d">Consequently</span>, whether it can scale remains an open question.<br><br>
+        <span class="hl-d">In short</span>, dismissing nuclear power on ideological grounds without careful analysis is unlikely to serve rapid decarbonisation.
+        <span style="font-size:.74rem;color:#888;display:block;margin-top:6px;">In short = 글 전체 요약 = 주제문!</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg40">
+<div class="s-eyebrow">CH3 · Advanced</div>
+  <div class="s-h2">Admittedly · Indeed · In short — <em>3대 고급 연결사</em></div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+    <div class="hbox hbox-purple" style="font-size:.84rem;">
+      <strong>Admittedly</strong> (인정+양보): "반론은 맞아 — 그러나 내 주장이 더 중요해"<br>
+      구조: Admittedly, [약점 인정]. However/But, [원래 주장 유지].
+    </div>
+    <div class="hbox hbox-blue" style="font-size:.84rem;">
+      <strong>Indeed / In fact</strong> (확증): "앞에서 말한 게 더 나아가 사실이야"<br>
+      → 앞 주장을 강화하거나, 놀라운 추가 사실을 제시. "실제로는 더 심각해"
+    </div>
+    <div class="hbox hbox-gold" style="font-size:.84rem;">
+      <strong>In short</strong> (요약): 글 전체나 단락의 핵심을 압축. 시험에서 주제문 위치 신호!<br>
+      유사어: In sum / To sum up / In essence / Ultimately / In a word
+    </div>
+  </div>
+  <div class="q-block" style="margin-top:10px;">
+    <div class="q-stem2"><strong>퀴즈.</strong> "Critics point out high costs and unresolved waste problems. ___, these concerns do not automatically justify abandoning nuclear power." 빈칸에 가장 적절한 것은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q40_1')">① Therefore</div>
+      <div class="opt2" onclick="chk(this,false,'q40_1')">② Similarly</div>
+      <div class="opt2" onclick="chk(this,true,'q40_1')">③ Admittedly</div>
+      <div class="opt2" onclick="chk(this,false,'q40_1')">④ In short</div>
+    </div>
+    <div class="q-exp2" id="q40_1">비판(약점 인정) → "이런 우려가 핵 포기를 정당화하지는 않는다(주장 유지)" = <strong>Admittedly(양보+주장 유지)</strong> 패턴.</div>
+  </div>
+</div>
+<div class="pg s-passage" id="pg41">
+<div class="pass-header">
+    <div class="pass-num" style="background:var(--c3);">5</div>
+    <div><div class="pass-title">핵에너지 재평가 — 연결사 5개 빈칸</div>
+    <div class="pass-tags"><span class="ptag ptag-a">however/furthermore/admittedly/therefore/in short</span></div></div>
+  </div>
+  <div class="pass-tip">💡 빈칸 앞뒤 문장의 <strong>관계</strong>를 먼저 파악해. 같은 방향=추가, 반대=대조, 인정+유지=양보, 논리결론=귀결, 전체압축=요약.</div>
+  <div class="pass-body" style="font-size:.87rem;">
+    For decades, nuclear power was seen as unacceptable following disasters at Chernobyl and Fukushima.
+    <span class="hl-e">(A) ___</span>, as climate urgency has intensified, many experts have revised this position.
+    Nuclear power produces no direct carbon emissions.
+    <span class="hl-a">(B) ___</span>, it generates electricity continuously — unlike solar and wind.
+    Critics rightly point out unresolved waste challenges and high construction costs.
+    <span class="hl-b">(C) ___</span>, these concerns do not automatically outweigh the potential benefits given catastrophic climate disruption.
+    Next-generation designs promise improved safety and reduced waste.
+    <span class="hl-c">(D) ___</span>, the question has become less scientific than political.
+    <span class="hl-e">(E) ___</span>, dismissing nuclear on ideological grounds without careful analysis is unlikely to serve rapid decarbonisation.
+  </div>
+  <div style="margin-top:8px;background:#f0fdf4;border-radius:8px;padding:10px 14px;font-size:.8rem;color:#166534;">
+    ✅ 정답: (A) <strong>However</strong> — 과거 거부↔현재 재평가 = 대조<br>
+    (B) <strong>Furthermore</strong> — 탄소 없음 + 연속 발전 = 추가<br>
+    (C) <strong>Admittedly</strong> — 비판 인정 + 주장 유지 = 양보<br>
+    (D) <strong>Therefore</strong> — 기술 개선 → 정치 문제화 = 귀결<br>
+    (E) <strong>In short</strong> — 전체 논의 압축 = 주제문!
+  </div>
+</div>
+<div class="pg s-passage" id="pg42">
+<div class="pass-header">
+    <div class="pass-num" style="background:var(--c3);">6</div>
+    <div><div class="pass-title">동물 실험 윤리 — 흐름과 무관한 문장 찾기</div>
+    <div class="pass-tags"><span class="ptag ptag-c">흐름 이탈</span><span class="ptag ptag-a">결속 확인</span></div></div>
+  </div>
+  <div class="pass-tip">💡 전략: ① 중심 화제 확인 → ② 각 문장이 화제를 발전시키는지 → ③ 결속 끊기는 문장 = 정답</div>
+  <div class="pass-body" style="font-size:.86rem;">
+    Animal experimentation has been the foundation of biomedical research for over a century.
+    <span class="hl-a">① The ethical justification</span> rests on a cost-benefit framework: the suffering of few animals weighed against health benefits.
+    <span class="hl-b">② However</span>, critics argue this framework undervalues animal suffering by assuming non-human interests count for less.
+    <span class="hl-c">③ The Three Rs — Replacement, Reduction, Refinement — provides principles for minimising harm.</span>
+    <span class="hl-e">④ Peter Singer's utilitarian philosophy, developed in the 1970s, has been influential in shaping attitudes toward animal welfare across farming, zoos, and entertainment.</span>
+    <span class="hl-d">⑤ Moreover</span>, advances in organ-on-a-chip technology are expanding alternatives, raising questions about whether continued animal testing can be ethically justified.
+  </div>
+  <div class="q-block" style="margin-top:8px;">
+    <div class="q-stem2"><strong>문제.</strong> 글의 흐름과 무관한 문장은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q42_1')">① ①</div>
+      <div class="opt2" onclick="chk(this,false,'q42_1')">② ②</div>
+      <div class="opt2" onclick="chk(this,false,'q42_1')">③ ③</div>
+      <div class="opt2" onclick="chk(this,true,'q42_1')">④ ④</div>
+    </div>
+    <div class="q-exp2" id="q42_1">④는 "동물 실험" 특정이 아니라 농장·동물원·오락까지 광범위. ④가 빠져도 ③→⑤가 자연스럽게 연결돼. 화제(동물 실험 윤리)에서 이탈!</div>
+  </div>
+</div>
+<div class="pg s-qa" id="pg43">
+<div class="qa-title">CH3 · Practice — 연결사 추론</div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>7.</strong> "Critics rightly point out waste challenges. ___, these do not outweigh the benefits." — 빈칸 연결사는?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q43_1')">① Therefore</div>
+      <div class="opt2" onclick="chk(this,false,'q43_1')">② Furthermore</div>
+      <div class="opt2" onclick="chk(this,true,'q43_1')">③ Admittedly</div>
+      <div class="opt2" onclick="chk(this,false,'q43_1')">④ Similarly</div>
+    </div>
+    <div class="q-exp2" id="q43_1">비판 인정 + 주장 유지 = Admittedly 패턴. "rightly(맞게)"가 인정 신호. 뒤에 암묵적 "however" 구조.</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>8.</strong> "In short, dismissing nuclear on ideological grounds is unlikely to serve decarbonisation." — "In short"의 기능은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q43_2')">① 새로운 반론 도입</div>
+      <div class="opt2" onclick="chk(this,false,'q43_2')">② 앞 내용과 대조</div>
+      <div class="opt2" onclick="chk(this,true,'q43_2')">③ 글 전체 논의를 압축한 결론 = 주제문 신호</div>
+      <div class="opt2" onclick="chk(this,false,'q43_2')">④ 예시 추가</div>
+    </div>
+    <div class="q-exp2" id="q43_2">In short = 전체 요약. 이 문장이 글의 핵심 주제문. "In short / In sum" 뒤를 주제로 선택하면 정답률이 매우 높아!</div>
+  </div>
+</div>
+<div class="pg s-dark" id="pg44">
+<div class="s-eyebrow" style="font-family:'JetBrains Mono';font-size:.6rem;font-weight:700;letter-spacing:3px;color:rgba(26,58,107,.7);margin-bottom:8px;">CH3 · Master Checklist</div>
+  <div style="font-family:'Playfair Display';font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:16px;">연결사 완전 정복 체크리스트</div>
+  <div class="g2" style="gap:14px;">
+    <ul class="checklist dark" style="font-size:.83rem;">
+      <li>관계 먼저 파악, 단어는 나중에 선택</li>
+      <li>2×2 매트릭스: 화제 × 범주 = 연결사 결정</li>
+      <li>However = 같은 화제, 반대 방향 전환</li>
+      <li>Furthermore = 같은 방향 추가 정보</li>
+      <li>Admittedly = 인정+유지 (뒤에 but/however)</li>
+    </ul>
+    <ul class="checklist dark" style="font-size:.83rem;">
+      <li>Therefore = 앞 내용의 논리적 귀결</li>
+      <li>In short = 전체 요약 = <strong>주제문 신호</strong></li>
+      <li>Indeed / In fact = 앞 주장 더 강하게 확증</li>
+      <li>흐름 이탈: 화제 이탈 + 결속 장치 끊김</li>
+      <li>순서 배열: 연결사 + 결속 장치 동시 활용</li>
+    </ul>
+  </div>
+</div>
+<div class="pg s-ch-open" id="pg45">
+<div class="cho-bg" style="background:linear-gradient(135deg,#1a0800 0%,var(--c4) 100%);">
+    <div class="cho-num">4</div>
+  </div>
+  <div class="cho-content">
+    <div class="cho-badge">Chapter Four</div>
+    <div class="cho-title">글의 구조</div>
+    <div class="cho-subtitle">Text Structure — 텍스트의 건축</div>
+    <div class="cho-divider" style="background:var(--c4);"></div>
+    <div class="cho-desc">구조를 알면 주제문이 보인다. 건물마다 설계도가 다르듯, 글마다 주제문 위치가 달라. <strong style="color:rgba(255,255,255,.85);">7대 구조</strong>와 신호어를 익히면 어디서 읽어야 할지 눈에 들어와.</div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg46">
+<div class="s-eyebrow">CH4 · Framework</div>
+  <div class="s-h2">7대 구조 — <em>주제문 위치</em>가 핵심이다</div>
+  <table class="cmp-table" style="margin-top:8px;font-size:.8rem;">
+    <tr><th>구조</th><th>주제문 위치</th><th>핵심 신호어</th></tr>
+    <tr><td><strong>문제–해결</strong></td><td>문제 직후 / 해결책 도입부</td><td>has consequences → solution / to mitigate</td></tr>
+    <tr><td><strong>원인–결과 연쇄</strong></td><td>첫 문장(결과 선언) 또는 마지막</td><td>because / leads to / consequently / cumulative</td></tr>
+    <tr><td><strong>비교–대조</strong></td><td>마지막 문장 (Neither/Both)</td><td>while / whereas / by contrast / in common</td></tr>
+    <tr><td><strong>일반–구체 (연역)</strong></td><td>첫 문장 → 예시들</td><td>for example / such as / specifically</td></tr>
+    <tr><td><strong>구체–일반 (귀납)</strong></td><td>마지막 문장 (예시→결론)</td><td>therefore / this illustrates / in short</td></tr>
+    <tr><td><strong>분류–정의</strong></td><td>분류 기준 제시 문장</td><td>two types / defined as / distinguished by</td></tr>
+    <tr><td><strong>주장–근거</strong></td><td>첫/두 번째 + 마지막 재강조</td><td>argue / claim / evidence / in short</td></tr>
+  </table>
+</div>
+<div class="pg s-concept" id="pg47">
+<div class="s-eyebrow">CH4 · Structure 1</div>
+  <div class="s-h2">문제–해결 구조 — <em>가장 자주 출제되는 구조</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-teal" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>흐름:</strong> 현상 → 원인 → 문제(결과) → 해결책 → 평가<br>
+        <strong>주제문:</strong> 문제 제기 직후 또는 해결책 섹션 도입부
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c4);">핵심 신호어</div>
+        <div class="cb-desc">
+          문제: "faces / has consequences / poses a threat / is under threat"<br>
+          해결: "to mitigate / to address / Three strategies have been proposed"<br>
+          평가: "only if / provided that / but only when"
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>도시 열섬 효과(UHI) 구조:</strong><br><br>
+        현상: Cities are warmer — the UHI effect.<br>
+        원인: urban surfaces absorb heat > vegetation.<br>
+        ↓<br>
+        문제: <em>serious consequences for public health</em> ← 주제문 신호<br>
+        ↓<br>
+        해결: <em>Three strategies have been proposed to mitigate the effect.</em><br>
+        → One(녹지) / Another(쿨루프) / The third(투수포장)<br>
+        ↓<br>
+        평가: Each reduces UHI by addressing underlying causes.
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg48">
+<div class="s-eyebrow">CH4 · Structure 2</div>
+  <div class="s-h2">원인–결과 연쇄 — <em>A→B→C→D 도미노</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-red" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>특징:</strong> 결과가 다시 원인이 되는 연쇄. 보통 첫 문장에서 최종 결과를 먼저 선언하고 메커니즘을 역추적함.
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c4);">연쇄 신호어 체계</div>
+        <div class="cb-desc">
+          원인 도입: <code>because / since / as</code><br>
+          직접 결과: <code>leads to / results in / causes / triggers</code><br>
+          귀결: <code>consequently / therefore / as a result</code><br>
+          누적: <code>compounds / accumulates / cumulative effect</code><br>
+          최종: <code>The cumulative effect is...</code>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.8rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>소음 공해 연쇄 도식:</strong><br><br>
+        <span style="color:#c0392b;">소음(수면 중)</span><br>
+        → <em>because</em> → 스트레스 반응(코르티솔·아드레날린)<br>
+        → <em>damage</em> → 심혈관 손상<br>
+        → <em>directly disrupts</em> → 인지 기능 저하<br>
+        → <em>compounds (because)</em> → 해마 손상<br>
+        → <em>Consequently</em> → 뇌 구조 변화<br>
+        → <em>cumulative effect</em> → <strong>공중 보건 부담</strong> ← 주제문
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg49">
+<div class="s-eyebrow">CH4 · Structure 3</div>
+  <div class="s-h2">비교–대조 구조 — <em>주제문은 마지막에</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-blue" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>흐름:</strong> A 소개 → B 소개 → 대조 → 결론(종합)<br>
+        <strong>주제문:</strong> 마지막 문장 — 두 대상을 비교한 후 도달한 결론
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c4);">대조 신호어</div>
+        <div class="cb-desc">
+          동시 대조: <code>while / whereas / unlike</code><br>
+          전환: <code>however / by contrast / on the other hand</code><br>
+          종합: <code>both / neither / share / in common</code><br>
+          결론 패턴: "not X but Y" / "A is a tool, not a strategy"
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.8rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>사피어-워프 가설 (비교-대조):</strong><br><br>
+        강한 버전: language <em>determines</em> thought → discredited<br>
+        (반박 근거: 색 단어 없어도 색 지각 가능)<br><br>
+        약한 버전: language <em>influences</em> thought → supported<br>
+        (지지 근거: 방향 언어 → 내비게이션 차이)<br><br>
+        → 마지막 문장 = <strong>주제문</strong>:<br>
+        "language is one of many tools through which the mind organises experience, <em>not its master</em>."
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg50">
+<div class="s-eyebrow">CH4 · Structure 4 & 5</div>
+  <div class="s-h2">연역 vs 귀납 — <em>주제문 위치가 정반대</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-green" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>연역 (일반→구체):</strong><br>
+        첫 문장 = 주제문 → For example / Such as → 예시들 → 결론(시사점)<br><br>
+        "Small changes — nudges — can produce large shifts. <em>For example,</em> placing healthy food at eye level..."<br>
+        ↑ 주제문
+      </div>
+      <div class="hbox hbox-purple" style="font-size:.84rem;">
+        <strong>귀납 (구체→일반):</strong><br>
+        예시들 → 마지막 = 주제문<br><br>
+        "We build faster roads...We design efficient engines...We create labour-saving tech. <em>Each illustrates the Jevons Paradox</em>."<br>
+        ↑ 주제문(마지막!)
+      </div>
+    </div>
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>시험 적용:</strong><br>
+        연역: For example / Specifically 앞 = 주제문<br>
+        귀납: "This illustrates / In short" 뒤 = 주제문
+      </div>
+      <div class="q-block" style="margin-top:4px;">
+        <div class="q-stem2" style="font-size:.82rem;"><strong>퀴즈.</strong> "We build faster roads…We design efficient engines…Each of these outcomes illustrates a pattern economists call the Jevons Paradox." — 이 글의 구조는?</div>
+        <div class="q-opts2">
+          <div class="opt2" onclick="chk(this,false,'q50_1')" style="font-size:.8rem;">① 연역</div>
+          <div class="opt2" onclick="chk(this,true,'q50_1')" style="font-size:.8rem;">② 귀납</div>
+          <div class="opt2" onclick="chk(this,false,'q50_1')" style="font-size:.8rem;">③ 문제-해결</div>
+          <div class="opt2" onclick="chk(this,false,'q50_1')" style="font-size:.8rem;">④ 분류</div>
+        </div>
+        <div class="q-exp2" id="q50_1">3개 사례 먼저 → 마지막에 "Each illustrates..." 결론 = 귀납(구체→일반). "Each illustrates"가 귀납 귀결 신호어!</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg51">
+<div class="s-eyebrow">CH4 · Structure 6</div>
+  <div class="s-h2">주장–근거 구조 — <em>학술 글쓰기의 기본 뼈대</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-indigo" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>흐름:</strong> 주제문(주장) → 근거1 → 근거2 → (반론) → 재반박 → 결론 재강조
+      </div>
+      <div class="pass-body" style="font-size:.8rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>집단 지성 예시:</strong><br>
+        ① "Crowds are not always wise." — 주제문 충격 도입<br>
+        ② "Collective intelligence holds only under specific conditions." — 핵심 조건 주제문<br>
+        ③ "Members must judge independently." — 조건 설명<br>
+        ④ "Social media destroys independence → herding." — 반례 근거<br>
+        ⑤ "Financial bubbles, mass panics..." — 역사적 증거<br>
+        ⑥ "<strong>True wisdom requires many independent minds.</strong>" — 결론 재강조
+      </div>
+    </div>
+    <div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c4);">주장-근거 신호어</div>
+        <div class="cb-desc">
+          주장: argue / claim / contend / maintain<br>
+          근거: evidence / studies / research demonstrates<br>
+          반론: critics argue / however<br>
+          재반박: but / nevertheless / despite this<br>
+          결론: therefore / in short / this suggests<br><br>
+          <strong>핵심:</strong> 첫 문장 or 마지막 문장이 주제문
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg52">
+<div class="s-eyebrow">CH4 · Structure 7</div>
+  <div class="s-h2">분류–정의 구조 — <em>"What distinguishes is not X but Y"</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>흐름:</strong> 분류 기준 제시 → 종류 A 정의 → 종류 B 정의 → 대조 → 종합<br>
+        <strong>마지막 문장 패턴:</strong> "What distinguishes A from B is not X but Y" = 진짜 기준 공개
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c4);">분류 신호어</div>
+        <div class="cb-desc">
+          도입: "two fundamentally different types / can be divided into / distinguishes between"<br>
+          정의: "refers to / is defined as / is known as"<br>
+          대조: "Unlike A, B..." / "whereas A, B..."<br>
+          결론: "What distinguishes the two is..."
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.8rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>수면 부채 분류:</strong><br><br>
+        "Sleep scientists <strong>distinguish between two types</strong>:"<br><br>
+        Type A: <em>acute sleep deprivation</em><br>
+        = single night · largely <strong>reversible</strong><br><br>
+        Type B: <em>chronic sleep insufficiency</em><br>
+        = extended period · <strong>irreversible</strong> · damage accumulates<br><br>
+        마지막: "What distinguishes the two is not simply <em>duration</em> but <em>reversibility</em>." ← 진짜 분류 기준 = 주제문!
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg53">
+<div class="s-eyebrow">CH4 · Master Table</div>
+  <div class="s-h2">구조 신호어 — <em>7대 구조 한눈에 정리</em></div>
+  <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+    <div class="hbox hbox-teal"    style="font-size:.8rem;"><strong>문제-해결:</strong> has consequences / poses a threat → to mitigate / solution / strategy</div>
+    <div class="hbox hbox-red"     style="font-size:.8rem;"><strong>원인-결과:</strong> because / leads to / results in / consequently / cumulative effect</div>
+    <div class="hbox hbox-blue"    style="font-size:.8rem;"><strong>비교-대조:</strong> while / whereas / by contrast / neither…nor / both…and → 마지막 종합</div>
+    <div class="hbox hbox-green"   style="font-size:.8rem;"><strong>연역(일반→구체):</strong> 첫문장 주장 → for example / such as / specifically / consider</div>
+    <div class="hbox hbox-purple"  style="font-size:.8rem;"><strong>귀납(구체→일반):</strong> 예시들 → this suggests / this illustrates / in short → 마지막 주제문</div>
+    <div class="hbox hbox-gold"    style="font-size:.8rem;"><strong>분류-정의:</strong> two types / divided into → What distinguishes is not X but Y</div>
+    <div class="hbox hbox-indigo"  style="font-size:.8rem;"><strong>주장-근거:</strong> argue / claim → evidence / studies → therefore / in short → 재강조</div>
+  </div>
+</div>
+<div class="pg s-qa" id="pg54">
+<div class="qa-title">CH4 · Practice — 구조 분석</div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>9.</strong> "Small, carefully designed changes — nudges — can produce large shifts in behaviour. For example, placing healthy food at eye level significantly increases healthy choices." — 이 글의 구조는?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q54_1')">① 문제–해결</div>
+      <div class="opt2" onclick="chk(this,true,'q54_1')">② 일반–구체 (연역)</div>
+      <div class="opt2" onclick="chk(this,false,'q54_1')">③ 비교–대조</div>
+      <div class="opt2" onclick="chk(this,false,'q54_1')">④ 분류–정의</div>
+    </div>
+    <div class="q-exp2" id="q54_1">첫 문장 = 일반 주장(nudges 효과) → "For example" = 구체 사례 신호. 연역적 일반–구체 구조. 주제문 위치 = 첫 문장.</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>10.</strong> "What distinguishes the two types is not simply duration but reversibility." — 이 문장의 구조적 역할은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q54_2')">① 새로운 분류 유형 도입</div>
+      <div class="opt2" onclick="chk(this,true,'q54_2')">② 분류-정의 구조에서 진짜 분류 기준을 밝히는 마지막 종합 주제문</div>
+      <div class="opt2" onclick="chk(this,false,'q54_2')">③ 원인-결과 연쇄 시작</div>
+      <div class="opt2" onclick="chk(this,false,'q54_2')">④ 반론 도입</div>
+    </div>
+    <div class="q-exp2" id="q54_2">"What distinguishes is not X but Y" = 분류-정의 구조에서 진짜 기준 공개 패턴. duration(표면 기준) ≠ reversibility(진짜 기준). 이 문장이 주제문.</div>
+  </div>
+</div>
+<div class="pg s-dark" id="pg55">
+<div class="s-eyebrow" style="font-family:'JetBrains Mono';font-size:.6rem;font-weight:700;letter-spacing:3px;color:rgba(122,45,26,.7);margin-bottom:8px;">CH4 · Master Checklist</div>
+  <div style="font-family:'Playfair Display';font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:16px;">글의 구조 완전 정복 체크리스트</div>
+  <div class="g2" style="gap:14px;">
+    <ul class="checklist dark" style="font-size:.83rem;">
+      <li>7대 구조마다 주제문 위치가 다름</li>
+      <li>연역: 첫 문장 = 주제문</li>
+      <li>귀납: 마지막 문장 = 주제문</li>
+      <li>비교-대조: 마지막 종합 = 주제문</li>
+      <li>분류: "What distinguishes is" = 기준 공개</li>
+    </ul>
+    <ul class="checklist dark" style="font-size:.83rem;">
+      <li>In short / Therefore = 주제문 신호</li>
+      <li>원인-결과: cumulative effect = 최종 결과</li>
+      <li>문제-해결: "to mitigate/address" = 해결책 도입</li>
+      <li>주장-근거: 첫 문장 + 마지막 재강조</li>
+      <li>구조 파악 → 빈칸 위치 예측 가능</li>
+    </ul>
+  </div>
+</div>
+<div class="pg s-ch-open" id="pg56">
+<div class="cho-bg" style="background:linear-gradient(135deg,#020d05 0%,var(--c5) 100%);">
+    <div class="cho-num">5</div>
+  </div>
+  <div class="cho-content">
+    <div class="cho-badge">Chapter Five</div>
+    <div class="cho-title">수사적 장치</div>
+    <div class="cho-subtitle">Rhetorical Devices — 설득의 기술</div>
+    <div class="cho-divider" style="background:var(--c5);"></div>
+    <div class="cho-desc">왜 직접 말하지 않고 유추를 쓸까? 왜 질문으로 주장을 할까? 수사 장치는 필자가 독자를 <strong style="color:rgba(255,255,255,.85);">설득하기 위해</strong> 선택한 전략이야. 장치를 알면 의도가 보여.</div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg57">
+<div class="s-eyebrow">CH5 · Framework</div>
+  <div class="s-h2">수사적 장치 — <em>6가지 설득 도구</em></div>
+  <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px;">
+    <div class="hbox hbox-gold"   style="font-size:.84rem;"><strong>역설 (Paradox/Irony):</strong> "A인데 not-A". 논리적·상황적 모순으로 독자의 주의를 강탈.</div>
+    <div class="hbox hbox-blue"   style="font-size:.84rem;"><strong>유추 (Analogy):</strong> "A는 B와 같다". 낯선 개념을 친숙한 것으로 설명. "just as A…so B" 패턴.</div>
+    <div class="hbox hbox-purple" style="font-size:.84rem;"><strong>수사의문문 (Rhetorical Q):</strong> 질문 형식이지만 답은 반대 방향. 독자를 논리로 끌어당김.</div>
+    <div class="hbox hbox-red"    style="font-size:.84rem;"><strong>대조대구 (Antithesis):</strong> 같은 구조에서 핵심어만 반대. "not X but Y" / "serves ↔ fears".</div>
+    <div class="hbox hbox-green"  style="font-size:.84rem;"><strong>병렬 (Parallelism):</strong> 같은 구조 반복. "We build…We design…We create…" = 패턴 보편성 강조.</div>
+    <div class="hbox hbox-teal"   style="font-size:.84rem;"><strong>은유 (Metaphor):</strong> A is B. 추상적 개념을 구체 이미지로. "poverty is a tax on cognitive capacity".</div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg58">
+<div class="s-eyebrow">CH5 · Device 1</div>
+  <div class="s-h2">역설 분석법 — <em>"설계 목적 ↔ 실제 결과"</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>역설 공식:</strong> "A를 위해 만들어진 것이 → not-A가 됐다"<br>
+        설계 의도(designed to X) ↔ 실제 결과(became not-X)
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c5);">역설 찾기 3단계</div>
+        <div class="cb-desc">
+          1. 의도/목적 확인: "designed to / intended to / meant to"<br>
+          2. 실제 결과 확인: "became / resulted in / led to"<br>
+          3. 의도 ↔ 결과가 반대인가? → 역설
+        </div>
+        <div class="cb-example" style="border-color:var(--c5);">"technologies designed to <em>liberate</em> information → instruments of its <em>distortion</em>"</div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>Jevons Paradox:</strong><br>
+        효율적 엔진 <em>designed to</em> reduce fuel → <em>leads to</em> more consumption<br><br>
+        <strong>검열의 역설:</strong><br>
+        suppress an idea → rarely destroys → <em>amplifies</em> it<br><br>
+        <strong>CSR의 역설:</strong><br>
+        <em>intended to</em> help communities → <em>displaced</em> the very communities<br><br>
+        <span style="font-size:.74rem;color:#888;">모두 "의도 ↔ 결과 반전" 패턴!</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg59">
+<div class="s-eyebrow">CH5 · Device 2</div>
+  <div class="s-h2">유추 분석법 — <em>공통 속성이 메시지다</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-blue" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>유추 패턴:</strong> "Just as A…so B"<br>
+        A에서 당연한 논리 → B에도 동일하게 적용해야 한다는 논증 압박
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c5);">유추 분석 3단계</div>
+        <div class="cb-desc">
+          1. A(친숙한 것)의 핵심 속성 파악<br>
+          2. A와 B의 <strong>공통 속성</strong> 찾기<br>
+          3. 그 공통 속성이 전달하는 메시지
+        </div>
+        <div class="cb-example" style="border-color:var(--c5);">"Just as a <em>map</em> simplifies geography without falsifying it, scientific <em>narrative</em> simplifies complexity without distorting truth."</div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>컴퓨터 유추 (빈곤과 인지 대역폭):</strong><br>
+        컴퓨터 = 과부하 프로그램 → 오류(결함X / 자원 고갈O)<br>
+        공통 속성: "제한된 자원 과부하 → 성능 저하"<br>
+        → 빈곤층 나쁜 결정 = 성격 결함X / 인지 자원 고갈O<br><br>
+        <strong>지도 유추 (과학+서사):</strong><br>
+        지도 = 단순화 but 거짓되지 않음<br>
+        → 과학적 서사 = 단순화 but 진실 왜곡 않음
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg60">
+<div class="s-eyebrow">CH5 · Device 3</div>
+  <div class="s-h2">수사의문문 — <em>질문 형식 = 반대 방향 주장</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-purple" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>공식:</strong> "Can X?" → 함축 답: "No, X cannot."<br>
+        "Is this a reason to Y?" → 함축 답: "No, it is not."<br><br>
+        직접 주장보다 강력 — 독자가 스스로 답을 도출하게 만들어 논리적 동의를 유도.
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c5);">시험 포인트</div>
+        <div class="cb-desc">
+          수사의문문 뒤에 필자가 바로 답을 주는 경우도 있어:<br>
+          "Is this a counsel of despair? <strong>Not necessarily.</strong>"<br>
+          → 독자의 오독 차단 + 진짜 논점으로 유도
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <span class="hl-e">"Can a society that silences uncomfortable truths claim to be truly free?"</span><br>
+        → 답: No → "불편한 진실 침묵 사회 = 진정한 자유 아님"<br><br>
+        <span class="hl-b">"Is this a counsel of despair — a reason to abandon efficiency altogether?"</span><br>
+        → 필자 직접 답: "Not necessarily."<br>
+        → 효율성 포기할 이유는 아님 + 단독으로는 불충분<br><br>
+        <span style="font-size:.74rem;color:#888;">두 번째 예시: 필자가 바로 답 제시 = 독자 오독 방지</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg61">
+<div class="s-eyebrow">CH5 · Device 4 & 5</div>
+  <div class="s-h2">대조대구 · 병렬 — <em>구조가 곧 의미다</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-red" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>대조대구 (Antithesis):</strong><br>
+        같은 구조에서 핵심 단어만 반대로 교체.<br>
+        → 두 가지를 선명하게 대비해 독자의 판단을 유도.<br>
+        패턴: "not X but Y" / "A is [verb1]; B is [verb2]"
+      </div>
+      <div class="hbox hbox-green" style="font-size:.84rem;">
+        <strong>병렬 (Parallelism):</strong><br>
+        같은 구조를 반복해 보편성·리듬감 강조.<br>
+        패턴: "We X and Y. We X and Y. We X and Y."
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.8rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>대조대구 예시:</strong><br>
+        "does not protect <em>citizens</em> from dangerous ideas;<br>
+        it protects <em>dangerous power</em> from dangerous ideas."<br>
+        → citizens ↔ dangerous power = 검열의 진짜 목적 폭로<br><br>
+        "We know what dark matter <em>does</em>;<br>
+        we do not know what it <em>is</em>."<br>
+        → does(기능) ↔ is(정체) = 역설 압축<br><br>
+        <strong>병렬 예시:</strong><br>
+        "We build faster roads…<br>
+        We design efficient engines…<br>
+        We create labour-saving tech…" = 패턴 보편성 강조
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-qa" id="pg62">
+<div class="qa-title">CH5 · Practice — 수사 장치 분석</div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>11.</strong> "Poverty is not merely an absence of money; it is a tax on cognitive capacity." — 은유의 핵심 함의는?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q62_1')">① 빈곤층이 세금을 많이 낸다</div>
+      <div class="opt2" onclick="chk(this,true,'q62_1')">② 빈곤은 돈뿐 아니라 사고력이라는 인지 자원을 강제로 소모시키는 추가 부담이다</div>
+      <div class="opt2" onclick="chk(this,false,'q62_1')">③ 인지 능력은 훈련으로 향상된다</div>
+      <div class="opt2" onclick="chk(this,false,'q62_1')">④ 빈곤이 교육 기회를 감소시킨다</div>
+    </div>
+    <div class="q-exp2" id="q62_1">세금 속성: 강제적·보상 없음·자원 감소. 빈곤 = 인지 능력에 "세금"처럼 부과 → 사고력 줄어든다. "not merely absence of money" = 차원 확장.</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>12.</strong> "A scientist who cannot tell a story cannot communicate; a scientist who cannot question their own stories cannot think. Both are necessary, and neither is sufficient alone." — 주요 수사 장치는?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q62_2')">① 역설</div>
+      <div class="opt2" onclick="chk(this,false,'q62_2')">② 수사의문문</div>
+      <div class="opt2" onclick="chk(this,false,'q62_2')">③ 은유</div>
+      <div class="opt2" onclick="chk(this,true,'q62_2')">④ 병렬+대조대구</div>
+    </div>
+    <div class="q-exp2" id="q62_2">"A scientist who cannot [tell/question] cannot [communicate/think]" = 완벽한 병렬 + X만 반대 = 대조대구. "Both/neither" = 병렬로 마무리. 두 능력 모두 필요함을 구조로 증명.</div>
+  </div>
+</div>
+<div class="pg s-passage" id="pg63">
+<div class="pass-header">
+    <div class="pass-num" style="background:var(--c5);">7</div>
+    <div><div class="pass-title">검열과 표현의 자유 — 역설+수사의문문+대조대구 총망라</div>
+    <div class="pass-tags"><span class="ptag ptag-b">역설</span><span class="ptag ptag-c">수사의문문</span><span class="ptag ptag-d">대조대구</span></div></div>
+  </div>
+  <div class="pass-tip">💡 수사 장치 3개가 동시에 쓰여. 각각 어떤 설득 효과를 내는지 표시하면서 읽어봐!</div>
+  <div class="pass-body">
+    The most dangerous speech is not always the loudest.
+    Some of the most consequential ideas — that the Earth orbits the Sun, that all humans are created equal — were whispered before they were shouted.
+    <span class="hl-e">Can a society that silences uncomfortable truths claim to be truly free?</span>
+    The paradox of censorship is this: the attempt to suppress an idea rarely destroys it; more often, it <span class="hl-a">amplifies</span> it, lending it the allure of forbidden knowledge.
+    What censorship suppresses is not ideas but the conditions — open debate, accountability, mutual criticism — that allow societies to distinguish good ideas from bad.
+    <span class="hl-b">A society that censors does not protect its citizens from dangerous ideas;</span>
+    <span class="hl-b">it protects dangerous power from dangerous ideas.</span>
+    The distinction is the difference between a government that <span class="hl-a">serves</span> its people and one that <span class="hl-a">fears</span> them.
+  </div>
+  <div style="margin-top:8px;font-size:.76rem;color:#555;display:flex;gap:14px;flex-wrap:wrap;background:#f9f9f9;border-radius:6px;padding:8px 12px;">
+    <span>🟡 수사의문문: "Can a society...?" → No</span>
+    <span>🔴 역설: suppress → amplifies</span>
+    <span>🔵 대조대구: citizens ↔ power / serves ↔ fears</span>
+  </div>
+</div>
+<div class="pg s-qa" id="pg64">
+<div class="qa-title">CH5 · Practice B — 수사 장치 고난도</div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>13.</strong> S63 지문, "does not protect its citizens from dangerous ideas; it protects dangerous power from dangerous ideas" — 수사적 효과는?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q64_1')">① 두 문장이 같은 내용을 반복한다</div>
+      <div class="opt2" onclick="chk(this,true,'q64_1')">② 같은 구조에서 목적어만 바꿔 검열의 진짜 목적(시민 보호→권력 보호)을 폭로하는 대조대구</div>
+      <div class="opt2" onclick="chk(this,false,'q64_1')">③ 검열이 효과적이라는 주장</div>
+      <div class="opt2" onclick="chk(this,false,'q64_1')">④ 역설 기법</div>
+    </div>
+    <div class="q-exp2" id="q64_1">완전 동일 구조 "protect [X] from dangerous ideas"에서 X만 바뀜: citizens → dangerous power. 명목상 목적(시민) vs 실제 목적(권력) = 대조대구로 폭로.</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>14.</strong> "Just as we would not blame a computer for crashing under impossible demands, we should not attribute poor decisions among people in poverty to character flaws." — 이 유추의 핵심 공통 속성은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q64_2')">① 컴퓨터와 인간이 비슷하다</div>
+      <div class="opt2" onclick="chk(this,true,'q64_2')">② 제한된 자원이 과부하를 받으면 결함이 아닌 자원 고갈로 성능이 저하된다</div>
+      <div class="opt2" onclick="chk(this,false,'q64_2')">③ 빈곤이 기술 능력을 감소시킨다</div>
+      <div class="opt2" onclick="chk(this,false,'q64_2')">④ 고장난 컴퓨터는 수리해야 한다</div>
+    </div>
+    <div class="q-exp2" id="q64_2">공통 속성 = "결함이 아니라 자원 고갈". 컴퓨터: 과부하 → 오류(결함X/과부하O) → 빈곤층 나쁜 결정: 성격 결함X/인지 자원 고갈O. 이 공통 속성이 유추의 메시지.</div>
+  </div>
+</div>
+<div class="pg s-dark" id="pg65">
+<div class="s-eyebrow" style="font-family:'JetBrains Mono';font-size:.6rem;font-weight:700;letter-spacing:3px;color:rgba(26,80,40,.7);margin-bottom:8px;">CH5 · Master Checklist</div>
+  <div style="font-family:'Playfair Display';font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:16px;">수사적 장치 완전 정복 체크리스트</div>
+  <div class="g2" style="gap:14px;">
+    <ul class="checklist dark" style="font-size:.83rem;">
+      <li>역설: 설계 목적 ↔ 실제 결과 반전 확인</li>
+      <li>유추: 공통 속성 = 메시지 핵심</li>
+      <li>수사의문문: 질문 = 반대 방향 강한 주장</li>
+    </ul>
+    <ul class="checklist dark" style="font-size:.83rem;">
+      <li>대조대구: 같은 구조, 핵심어만 반대</li>
+      <li>병렬: 구조 반복 = 보편성·리듬감 강조</li>
+      <li>은유: A is B → 공통 속성이 전달하는 것</li>
+    </ul>
+  </div>
+</div>
+<div class="pg s-concept" id="pg66">
+<div class="s-eyebrow">CH5 → CH6 · Bridge</div>
+  <div class="s-h2">수사 장치 너머 — <em>필자의 목소리를 직접 듣다</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.84rem;">
+        CH5까지는 <em>내용</em>을 전달하는 방식이었어. 역설·유추·병렬 — 이것들은 "<strong>무엇을</strong> 말하는가"에 관한 것.
+      </div>
+      <div class="hbox hbox-indigo" style="font-size:.84rem;">
+        CH6 Metadiscourse는 다른 차원. "<strong>어떻게</strong> 말하는가" — 필자가 자신의 텍스트에 논평하고, 독자와 관계 맺고, 확신의 정도를 조절하고, 출처를 밝히는 방식.
+      </div>
+    </div>
+    <div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c6);">핵심 대조</div>
+        <div class="cb-desc">
+          <strong>"may suggest"</strong> vs <strong>"clearly demonstrates"</strong><br><br>
+          내용은 똑같아도 필자의 확신 수준이 완전히 달라.<br>
+          이 차이를 읽는 것이 Metadiscourse야.
+        </div>
+        <div class="cb-example" style="border-color:var(--c6);">
+          "This <em>may</em> help explain why..." (Hedge) vs<br>
+          "This <em>clearly demonstrates</em> that..." (Booster)
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-ch-open" id="pg67">
+<div class="cho-bg" style="background:linear-gradient(135deg,#020210 0%,var(--c6) 100%);">
+    <div class="cho-num">6</div>
+    <div style="position:absolute;top:20px;right:20px;">
+      <span style="background:rgba(212,168,67,.25);border:1px solid rgba(212,168,67,.5);color:var(--shift-gold2);font-family:'JetBrains Mono';font-size:.62rem;font-weight:700;padding:3px 10px;border-radius:2px;letter-spacing:2px;">★ NEW CHAPTER</span>
+    </div>
+  </div>
+  <div class="cho-content">
+    <div class="cho-badge" style="background:rgba(212,168,67,.15);border:1px solid rgba(212,168,67,.35);color:var(--shift-gold2);">Chapter Six · Metadiscourse</div>
+    <div class="cho-title">담화 표지론</div>
+    <div class="cho-subtitle">Metadiscourse — 필자의 목소리를 읽다</div>
+    <div class="cho-divider" style="background:var(--shift-gold);"></div>
+    <div class="cho-desc">
+      <em style="color:var(--shift-gold2);">"may suggest"</em>와 <em style="color:var(--shift-gold2);">"clearly demonstrates"</em>는 내용이 같아도 필자의 확신이 완전히 달라.
+      Metadiscourse를 읽으면 필자가 얼마나 확신하는지, 어떻게 독자를 참여시키는지, 어떤 근거를 내세우는지가 보여.
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg68">
+<div class="s-eyebrow">CH6 · Concept</div>
+  <div class="s-h2">Metadiscourse — <em>텍스트에 대한 텍스트</em></div>
+  <div class="g2" style="gap:14px;margin-top:6px;">
+    <div>
+      <div class="hbox hbox-indigo" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>정의 (Hyland, 2005):</strong><br>
+        필자가 텍스트를 조직하고, 독자와 관계 맺고, 자신의 확신 정도와 정보 출처를 드러내는 언어적 표현 전체.
+      </div>
+      <div class="hbox hbox-gold" style="font-size:.84rem;">
+        <strong>핵심 질문 4가지:</strong><br>
+        ① 필자는 얼마나 확신하는가? (Hedge vs Booster)<br>
+        ② 필자는 독자를 어떻게 참여시키는가? (Engagement)<br>
+        ③ 필자는 어디서 정보를 가져왔는가? (Evidentials)<br>
+        ④ 필자는 텍스트 구조를 어떻게 알려주는가? (Frame)
+      </div>
+    </div>
+    <div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c6);">Metadiscourse 두 축</div>
+        <div class="cb-desc">
+          <strong>Interactive (텍스트 조직):</strong><br>
+          독자가 텍스트를 따라오도록 돕는 장치<br>
+          Frame · Endophoric · Evidentials · Code Gloss<br><br>
+          <strong>Interactional (독자 관계) ★핵심★:</strong><br>
+          필자–독자 관계를 형성하는 장치<br>
+          Hedges · Boosters · Attitude · Self-mention · Engagement
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg69">
+<div class="s-eyebrow">CH6 · Full Map</div>
+  <div class="s-h2">담화 표지 9가지 — <em>전체 지도</em></div>
+  <div class="g2" style="gap:10px;margin-top:8px;">
+    <div>
+      <div style="font-size:.7rem;font-weight:700;font-family:'JetBrains Mono';letter-spacing:2px;color:#6366f1;margin-bottom:6px;text-transform:uppercase;">Interactive — 텍스트 조직</div>
+      <div class="hbox hbox-indigo" style="font-size:.79rem;margin-bottom:5px;"><strong>① Frame Markers</strong> — "First / To conclude / My aim is..." 텍스트 구조 알림</div>
+      <div class="hbox hbox-indigo" style="font-size:.79rem;margin-bottom:5px;"><strong>② Endophoric Markers</strong> — "as shown above / see below" 텍스트 내부 지시</div>
+      <div class="hbox hbox-indigo" style="font-size:.79rem;margin-bottom:5px;"><strong>③ Evidentials</strong> — "according to X / X argues" 외부 출처 표시</div>
+      <div class="hbox hbox-indigo" style="font-size:.79rem;"><strong>④ Code Glosses</strong> — "i.e. / that is / in other words" 재정의·설명 삽입</div>
+    </div>
+    <div>
+      <div style="font-size:.7rem;font-weight:700;font-family:'JetBrains Mono';letter-spacing:2px;color:#d97706;margin-bottom:6px;text-transform:uppercase;">Interactional — 독자 관계 ★</div>
+      <div class="hbox hbox-gold" style="font-size:.79rem;margin-bottom:5px;"><strong>⑤ Hedges ★★★</strong> — "may / might / suggest / appear" 확신 완화</div>
+      <div class="hbox hbox-gold" style="font-size:.79rem;margin-bottom:5px;"><strong>⑥ Boosters ★★★</strong> — "clearly / certainly / demonstrate" 확신 강화</div>
+      <div class="hbox hbox-gold" style="font-size:.79rem;margin-bottom:5px;"><strong>⑦ Attitude Markers</strong> — "unfortunately / surprisingly / importantly" 필자 태도</div>
+      <div class="hbox hbox-gold" style="font-size:.79rem;margin-bottom:5px;"><strong>⑧ Self-mention</strong> — "I argue / we suggest" 필자 자기 언급</div>
+      <div class="hbox hbox-gold" style="font-size:.79rem;"><strong>⑨ Engagement Markers ★★</strong> — "note that / consider / think of" 독자 참여 유도</div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg70">
+<div class="s-eyebrow">CH6 · Interactive ①</div>
+  <div class="s-h2">Frame Markers — <em>"지금부터 이런 이야기를 할게"</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-indigo" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>정의:</strong> 텍스트의 구조, 목적, 방향을 독자에게 미리 알려주는 표현. 독자가 길을 잃지 않도록 하는 안내판.
+      </div>
+      <div class="md-category" style="background:#eef2ff;border-radius:8px;overflow:hidden;margin-bottom:8px;">
+        <div class="md-cat-head" style="background:#6366f1;color:#fff;padding:8px 14px;display:flex;align-items:center;gap:8px;">
+          <span>🗂️</span><span style="font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;">Frame Marker 종류</span>
+        </div>
+        <div style="padding:10px 14px;font-size:.8rem;color:#3730a3;line-height:1.7;">
+          <strong>순서·단계:</strong> First / Second / Finally / To begin<br>
+          <strong>목표·목적:</strong> My aim is / I seek to / This paper examines<br>
+          <strong>화제 전환:</strong> Turning to / As for / With regard to<br>
+          <strong>결론:</strong> To conclude / In conclusion / To sum up
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.82rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>실전 예시:</strong><br><br>
+        "<span class="hl-b">The roots of this crisis lie in three intersecting forces:</span>"<br>
+        → "three forces" 예고 → 독자는 3개가 나올 것을 예상 → Frame Marker!<br><br>
+        "<span class="hl-b">Three strategies have been proposed to mitigate the effect.</span>"<br>
+        → 해결책 섹션 도입 + 3개 구조 예고<br><br>
+        "<span class="hl-a">To conclude</span>, dismissing nuclear on ideological grounds is counterproductive."<br>
+        → 결론 섹션 진입 신호
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg71">
+<div class="s-eyebrow">CH6 · Interactive ③</div>
+  <div class="s-h2">Evidentials — <em>"누가 이렇게 말했어"</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-indigo" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>정의:</strong> 주장이나 정보의 출처를 표시하는 표현. 권위에 호소하거나, 책임을 분산하거나, 필자 자신을 보호하는 기능.
+      </div>
+      <div style="background:#eef2ff;border-radius:8px;overflow:hidden;">
+        <div style="background:#6366f1;color:#fff;padding:8px 14px;font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;letter-spacing:2px;">EVIDENTIAL 패턴</div>
+        <div style="padding:10px 14px;font-size:.8rem;color:#3730a3;line-height:1.75;">
+          <strong>직접 인용:</strong> According to X / X states that / X reports<br>
+          <strong>간접 인용:</strong> X argues / X suggests / X has shown<br>
+          <strong>연구 인용:</strong> Studies show / Research indicates / Evidence suggests<br>
+          <strong>일반적 믿음:</strong> It is widely believed / It has been argued that
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.82rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>실전 예시:</strong><br><br>
+        "<span class="hl-a">Neuroscientist Daniel Schacter has called</span> this 'memory's seven sins'" → 권위자 이름 + 주장 = 권위 강화<br><br>
+        "<span class="hl-b">Research by Mullainathan and Shafir</span> has demonstrated that..." → 특정 연구자 인용 = 학술 신뢰성<br><br>
+        "<span class="hl-c">A comprehensive meta-analysis</span> — reviewing over 200 studies — produced a striking finding:" → 연구 규모로 신뢰도 강화<br><br>
+        "<span class="hl-e">It is widely believed</span> that organic food is more nutritious..." → 일반 믿음 소개 → 곧 반박될 것을 예고
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg72">
+<div class="s-eyebrow">CH6 · Interactive ④</div>
+  <div class="s-h2">Code Glosses — <em>"다시 말하면 이런 뜻이야"</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-indigo" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>정의:</strong> 앞에서 한 말을 부연 설명하거나 재정의하는 표현. 독자가 오해할 수 있는 부분을 미리 해명.
+      </div>
+      <div style="background:#eef2ff;border-radius:8px;overflow:hidden;">
+        <div style="background:#6366f1;color:#fff;padding:8px 14px;font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;letter-spacing:2px;">CODE GLOSS 종류</div>
+        <div style="padding:10px 14px;font-size:.8rem;color:#3730a3;line-height:1.75;">
+          <strong>재정의:</strong> that is / i.e. / or rather / in other words<br>
+          <strong>예시 삽입:</strong> for instance / such as / including<br>
+          <strong>대시·괄호 삽입:</strong> "— the practice of growing… —" / "(which means…)"<br>
+          <strong>콜론 설명:</strong> ": [내용]"
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>실전 예시:</strong><br><br>
+        "Vertical farming <span class="hl-b">— the practice of growing crops in stacked indoor layers —</span>"<br>
+        → 대시로 정의 삽입 = Code Gloss<br><br>
+        "The Jevons Paradox<span class="hl-a">: improvements in efficiency tend to increase, rather than decrease, overall consumption</span>"<br>
+        → 콜론 뒤 설명 = Code Gloss<br><br>
+        "memory's 'seven sins' <span class="hl-c">— transience, absentmindedness, blocking, misattribution, suggestibility, bias, and persistence</span>"<br>
+        → 열거로 풀어서 설명
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg73">
+<div class="s-eyebrow">CH6 · Interactional ★★★ 핵심</div>
+  <div class="s-h2">Hedges — <em>필자가 확신을 낮출 때</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>정의:</strong> 필자가 주장의 확실성을 낮추거나 책임을 회피하는 표현. 학술 텍스트에서 가장 많이 사용되는 Metadiscourse.
+      </div>
+      <div style="background:#fffbeb;border-radius:8px;overflow:hidden;margin-bottom:8px;">
+        <div style="background:#d97706;color:#fff;padding:8px 14px;font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;letter-spacing:2px;">HEDGE 종류</div>
+        <div style="padding:10px 14px;font-size:.79rem;color:#78350f;line-height:1.75;">
+          <strong>조동사:</strong> may · might · could · would · should<br>
+          <strong>동사:</strong> suggest · appear · seem · tend to · indicate<br>
+          <strong>명사:</strong> possibility · tendency · likelihood<br>
+          <strong>부사:</strong> perhaps · possibly · probably · generally · often<br>
+          <strong>구:</strong> it seems that / it is possible that
+        </div>
+      </div>
+      <div class="hbox hbox-red" style="font-size:.82rem;">
+        <strong>왜 쓸까?</strong><br>
+        ① 반박 대비 안전망 ② 학문적 엄밀성 ③ 복잡한 현실 인정
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>Hedge 실전 읽기:</strong><br><br>
+        "This <span class="hl-e">may</span> help explain why people remember very little." → may = 가능성 제시, 단정 아님<br><br>
+        "Children <span class="hl-e">may</span> enter adulthood with structural brain differences." → 연구 결과의 잠정성 표시<br><br>
+        "The evidence <span class="hl-e">suggests</span> that memory evolved for adaptive utility." → suggests(암시) &lt; demonstrates(증명)<br><br>
+        "Our intuitions <span class="hl-e">appear to</span> reflect a bias toward the familiar." → appear to = 현상적 관찰, 확신 낮음<br><br>
+        <span style="font-size:.74rem;color:#888;">suggests vs demonstrates: suggests가 훨씬 약한 주장!</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg74">
+<div class="s-eyebrow">CH6 · Hedges — 강도 스펙트럼</div>
+  <div class="s-h2">Hedge 강도 스펙트럼 — <em>약할수록 조심스러운 주장</em></div>
+  <div style="margin-top:10px;">
+    <div style="display:flex;align-items:stretch;border-radius:10px;overflow:hidden;height:52px;margin-bottom:6px;">
+      <div style="flex:1;background:#fef2f2;color:#991b1b;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;text-align:center;padding:4px;">cannot / impossible</div>
+      <div style="flex:1;background:#fff7ed;color:#c2410c;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;text-align:center;padding:4px;">unlikely / rarely</div>
+      <div style="flex:1;background:#fefce8;color:#854d0e;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;text-align:center;padding:4px;">may / might</div>
+      <div style="flex:1;background:#f0fdf4;color:#166534;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;text-align:center;padding:4px;">likely / tends to</div>
+      <div style="flex:1;background:#dcfce7;color:#15803d;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;text-align:center;padding:4px;">probably / generally</div>
+      <div style="flex:1;background:#bbf7d0;color:#166534;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;text-align:center;padding:4px;">clearly / certainly</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.65rem;color:#999;padding:0 4px;margin-bottom:12px;">
+      <span>← 부정·불가능</span><span style="text-align:center;">불확실·가능성</span><span style="text-align:right;">확실·단정 →</span>
+    </div>
+    <table class="cmp-table" style="font-size:.8rem;">
+      <tr><th>동사</th><th>강도</th><th>예시</th></tr>
+      <tr><td><strong>demonstrates / proves</strong></td><td style="color:#166534;font-weight:700;">★★★ 강한 Booster</td><td>"Research <em>demonstrates</em> that..."</td></tr>
+      <tr><td><strong>shows / confirms</strong></td><td style="color:#15803d;font-weight:700;">★★ 중간 Booster</td><td>"Studies <em>show</em> that..."</td></tr>
+      <tr><td><strong>indicates / finds</strong></td><td style="color:#374151;">★ 약한 Booster</td><td>"Evidence <em>indicates</em> that..."</td></tr>
+      <tr><td><strong>suggests / implies</strong></td><td style="color:#d97706;font-weight:700;">▲ 약한 Hedge</td><td>"This <em>suggests</em> that..."</td></tr>
+      <tr><td><strong>may / might suggest</strong></td><td style="color:#c2410c;font-weight:700;">▲▲ 강한 Hedge</td><td>"This <em>may suggest</em> that..."</td></tr>
+    </table>
+  </div>
+</div>
+<div class="pg s-concept" id="pg75">
+<div class="s-eyebrow">CH6 · Interactional ★★★ 핵심</div>
+  <div class="s-h2">Boosters — <em>필자가 확신을 높일 때</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-blue" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>정의:</strong> 필자가 주장의 확실성을 높이거나 강하게 단정하는 표현. Hedge와 정반대 방향.
+      </div>
+      <div style="background:#eff6ff;border-radius:8px;overflow:hidden;margin-bottom:8px;">
+        <div style="background:#3b82f6;color:#fff;padding:8px 14px;font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;letter-spacing:2px;">BOOSTER 종류</div>
+        <div style="padding:10px 14px;font-size:.79rem;color:#1e40af;line-height:1.75;">
+          <strong>부사:</strong> clearly · obviously · certainly · undeniably · definitely · indeed · undoubtedly<br>
+          <strong>동사:</strong> demonstrate · prove · show · establish · confirm · reveal<br>
+          <strong>형용사:</strong> clear · obvious · certain · evident · undeniable<br>
+          <strong>구:</strong> It is clear that / There is no doubt that
+        </div>
+      </div>
+      <div class="hbox hbox-red" style="font-size:.82rem;">
+        <strong>왜 쓸까?</strong><br>
+        ① 독자 설득: "의심하지 마" ② 핵심 주장 강조 ③ 반론 차단
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>Booster 실전 읽기:</strong><br><br>
+        "Its gravitational effects are <span class="hl-a">undeniable</span>." → 다크 매터 존재 = 반박 불가<br><br>
+        "The evidence is <span class="hl-a">robust</span>." → 강력하고 확실한 증거<br><br>
+        "Crowds are <span class="hl-a">not always</span> wise." → 강한 반박적 단언<br><br>
+        "This loss would represent an <span class="hl-a">irreversible</span> diminishment." → 되돌릴 수 없다는 강한 단정<br><br>
+        "Its environmental benefits are <span class="hl-a">well-documented</span>." → 이미 충분히 입증됨<br><br>
+        <span style="font-size:.74rem;color:#888;">Booster = 그 문장이 필자의 핵심 주장인 경우가 많아!</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg76">
+<div class="s-eyebrow">CH6 · Hedges vs Boosters</div>
+  <div class="s-h2">같은 지문, 다른 확신 — <em>필자가 무엇을 확신하는지 보인다</em></div>
+  <div class="hbox hbox-gold" style="margin-top:6px;margin-bottom:10px;font-size:.83rem;">
+    필자는 어떤 주장에는 Hedge, 어떤 주장에는 Booster를 써. 그 차이가 필자가 무엇을 확신하고 무엇을 조심하는지 알려줘.
+  </div>
+  <table class="cmp-table" style="font-size:.8rem;">
+    <tr><th>지문</th><th>Hedge (조심스러운 주장)</th><th>Booster (확실한 주장)</th><th>해석</th></tr>
+    <tr>
+      <td>다크 매터</td>
+      <td>"remains <em>only partially</em> understood"</td>
+      <td>"gravitational effects are <em>undeniable</em>"</td>
+      <td>존재=확실, 정체=모름</td>
+    </tr>
+    <tr>
+      <td>기억과 정체성</td>
+      <td>"<em>may</em> involve mechanisms..."</td>
+      <td>"has been <em>established</em>" / "is <em>clear</em>"</td>
+      <td>발견=확실, 메커니즘=잠정적</td>
+    </tr>
+    <tr>
+      <td>플라세보</td>
+      <td>"<em>may</em> require withholding information"</td>
+      <td>"have been <em>documented</em>" / "are <em>well-documented</em>"</td>
+      <td>윤리 문제=가능성, 효과=확실</td>
+    </tr>
+    <tr>
+      <td>집단 지성</td>
+      <td>(거의 없음 — 강한 주장)</td>
+      <td>"<em>not always</em> wise" / "will <em>reliably</em> be absorbed"</td>
+      <td>강한 주장 = Booster 집중</td>
+    </tr>
+    <tr>
+      <td>유기농 식품</td>
+      <td>"<em>may be</em> acting on an assumption"</td>
+      <td>"there is <em>no consistent</em> evidence"</td>
+      <td>소비자 행동=조심, 연구 결론=확실</td>
+    </tr>
+  </table>
+</div>
+<div class="pg s-concept" id="pg77">
+<div class="s-eyebrow">CH6 · Interactional</div>
+  <div class="s-h2">Attitude Markers — <em>필자의 감정이 새어나오는 순간</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>정의:</strong> 필자가 내용에 대한 <em>태도·감정·가치 판단</em>을 드러내는 표현. 학술 텍스트에서도 완전히 제거되지 않아.
+      </div>
+      <div style="background:#fffbeb;border-radius:8px;overflow:hidden;">
+        <div style="background:#d97706;color:#fff;padding:8px 14px;font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;letter-spacing:2px;">ATTITUDE MARKER 종류</div>
+        <div style="padding:10px 14px;font-size:.79rem;color:#78350f;line-height:1.75;">
+          <strong>부정 태도:</strong> unfortunately · alarmingly · troublingly · regrettably<br>
+          <strong>긍정 태도:</strong> remarkably · encouragingly · importantly<br>
+          <strong>놀라움:</strong> surprisingly · unexpectedly · strikingly<br>
+          <strong>당연함:</strong> inevitably · predictably · unsurprisingly
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        "a <span class="hl-b">troubling</span> paradox: projects displaced communities they intended to help"<br>
+        → troubling = 부정 태도 (이것이 문제야!)<br><br>
+        "a <span class="hl-d">striking</span> finding: there is no consistent evidence..."<br>
+        → striking = 예상 밖 결과에 대한 놀라움<br><br>
+        "<span class="hl-e">Importantly</span>, chronic insufficiency cannot be fully paid back"<br>
+        → importantly = "독자여, 이 부분 특히 주목해"<br><br>
+        "This <span class="hl-b">remarkable</span> achievement carries profound consequences."<br>
+        → remarkable = 긍정 태도 but 뒤에 부정이 따라온다는 반전 예고!
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg78">
+<div class="s-eyebrow">CH6 · Interactional ★★ 핵심</div>
+  <div class="s-h2">Engagement Markers — <em>"독자여, 같이 생각해봐"</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-blue" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>정의:</strong> 독자를 텍스트에 참여시키거나, 독자의 존재를 인정하거나, 독자와 공동으로 사고하는 척하는 표현.
+      </div>
+      <div style="background:#eff6ff;border-radius:8px;overflow:hidden;">
+        <div style="background:#3b82f6;color:#fff;padding:8px 14px;font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;letter-spacing:2px;">ENGAGEMENT MARKER 종류</div>
+        <div style="padding:10px 14px;font-size:.79rem;color:#1e40af;line-height:1.75;">
+          <strong>참여 유도:</strong> Consider / Note that / Imagine / Think of / Look at<br>
+          <strong>독자 지시:</strong> you / your / yourself<br>
+          <strong>공유 지식:</strong> we all know / as everyone knows / it is well known that<br>
+          <strong>주의 환기:</strong> It is worth noting / It is important to recognise<br>
+          <strong>질문 선점:</strong> You may wonder / One might ask / The question is
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        "<span class="hl-a">Think of</span> the mind as a computer with limited processing power."<br>
+        → 독자를 유추에 직접 참여시킴<br><br>
+        "<span class="hl-a">Note that</span> this does not mean efficiency is worthless."<br>
+        → 독자 오해 지점을 직접 짚음<br><br>
+        "<span class="hl-a">Consider</span> what happens when people know others' opinions before forming their own."<br>
+        → 독자를 논증 과정에 직접 참여<br><br>
+        "<span class="hl-a">It is worth noting</span> that open-label placebos still produce benefits."<br>
+        → "이 사실 특히 중요해" 강조
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg79">
+<div class="s-eyebrow">CH6 · Interactional</div>
+  <div class="s-h2">Self-mention — <em>필자가 직접 등장할 때</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-purple" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>정의:</strong> 필자가 "I" 또는 "we"로 자신을 텍스트에 직접 드러내는 표현. 학술 텍스트에서는 드물지만 핵심 주장 신호.
+      </div>
+      <div style="background:#faf5ff;border-radius:8px;overflow:hidden;">
+        <div style="background:#a855f7;color:#fff;padding:8px 14px;font-family:'JetBrains Mono';font-size:.65rem;font-weight:700;letter-spacing:2px;">SELF-MENTION 패턴</div>
+        <div style="padding:10px 14px;font-size:.79rem;color:#6b21a8;line-height:1.75;">
+          <strong>주장:</strong> I argue / I suggest / I contend / we propose<br>
+          <strong>설명:</strong> I have shown / we have demonstrated<br>
+          <strong>목적:</strong> I seek to / my aim is / in this paper I examine<br>
+          <strong>요약:</strong> As I have argued / as I noted above
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>시험 포인트:</strong><br>
+        "I argue that..." = 필자의 핵심 주장 = 주제문 후보!<br>
+        "As I have shown..." = 앞 내용 요약 + 결론 신호
+      </div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        "<span class="hl-b">I argue</span> that the problem is not efficiency per se but the absence of constraints on total consumption."<br>
+        → I argue = 필자 핵심 주장 직접 선언<br><br>
+        "As <span class="hl-b">I have suggested</span>, narrative is not a weakness but a feature."<br>
+        → 앞 내용 요약하며 재강조<br><br>
+        "<span class="hl-b">My aim</span> in this paper is to examine the conditions under which collective intelligence fails."<br>
+        → 글 목적 Frame + Self-mention 결합
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg80">
+<div class="s-eyebrow">CH6 · Integration</div>
+  <div class="s-h2">Metadiscourse 통합 분석 — <em>한 지문에서 여러 표지 읽기</em></div>
+  <div class="pass-tip" style="background:#eef2ff;border-left:3px solid #6366f1;color:#3730a3;padding:10px 16px;border-radius:0 6px 6px 0;margin:8px 0;font-size:.83rem;">
+    💡 아래 지문에서 각 밑줄 표현이 어떤 담화 표지인지 먼저 스스로 분류해봐!
+  </div>
+  <div class="pass-body" style="font-size:.87rem;">
+    <span class="hl-a">It is widely believed</span> [Evidential] that organic food is always more nutritious.
+    <span class="hl-b">This assumption</span> [Shell Noun] rests on intuitive logic.
+    However, <span class="hl-c">a comprehensive meta-analysis — reviewing over 200 studies —</span> [Evidential+Code Gloss]
+    produced a <span class="hl-d">striking</span> [Attitude] finding:
+    there is <span class="hl-e">no consistent evidence</span> [Booster-negative] that organic foods are significantly more nutritious.
+    <span class="hl-a">This finding</span> [Shell Noun] does <span class="hl-b">not mean</span> [Hedge indirect] that organic farming has no value —
+    its environmental benefits are <span class="hl-c">well-documented</span> [Booster].
+    Rather, it challenges the specific <span class="hl-d">claim</span> [Shell Noun] that organic food is nutritionally superior,
+    suggesting [Hedge] that consumers <span class="hl-e">may be</span> [Hedge] acting on an assumption the science does not support.
+  </div>
+  <div style="margin-top:8px;font-size:.77rem;color:#555;background:#f9f9f7;border-radius:6px;padding:8px 12px;">
+    🔵 Shell Noun: assumption, finding, claim &nbsp;|&nbsp; 🟡 Attitude: striking &nbsp;|&nbsp; 🟢 Booster: well-documented, no consistent &nbsp;|&nbsp; 🟠 Hedge: may be, suggesting
+  </div>
+</div>
+<div class="pg s-passage" id="pg81">
+<div class="pass-header">
+    <div class="pass-num" style="background:var(--c6);">8</div>
+    <div><div class="pass-title">집단 지성 — Hedge vs Booster 대조 분석</div>
+    <div class="pass-tags"><span class="ptag ptag-d">Hedges</span><span class="ptag ptag-b">Boosters</span><span class="ptag ptag-c">Engagement</span></div></div>
+  </div>
+  <div class="pass-tip">💡 <span class="hl-a">파랑</span> = Booster (강한 확신) | <span class="hl-e">빨강</span> = Hedge (약한 확신) | <span class="hl-d">초록</span> = Engagement Marker</div>
+  <div class="pass-body">
+    Crowds are <span class="hl-a">not always</span> wise.
+    The popular concept of "collective intelligence" holds <span class="hl-a">only</span> under specific conditions that are <span class="hl-a">frequently absent</span> in the real world.
+    <span class="hl-d">Consider</span> what happens when people know what others think before forming their own opinion.
+    When this occurs — as it does in social media, financial markets, and political polling —
+    the conditions for collective intelligence <span class="hl-a">collapse</span>.
+    What emerges is herding behaviour, in which the crowd converges on whatever view happens to gain early traction, <span class="hl-a">regardless of accuracy</span>.
+    Historical examples <span class="hl-a">abound</span>: financial bubbles, mass panics, and harmful social norms
+    all <span class="hl-a">reflect</span> this failure mode.
+    True collective wisdom, when it occurs, requires not just many minds but many <span class="hl-a">independent</span> minds.
+  </div>
+  <div style="margin-top:8px;font-size:.77rem;color:#555;background:#f9f9f7;border-radius:6px;padding:8px 12px;">
+    이 지문 특징: Hedge 거의 없음 + Booster 집중 → 필자가 이 주장에 매우 확신 있음! Consider(Engagement) = 독자를 논증 과정에 직접 참여시킴.
+  </div>
+</div>
+<div class="pg s-passage" id="pg82">
+<div class="pass-header">
+    <div class="pass-num" style="background:var(--c6);">9</div>
+    <div><div class="pass-title">기억과 정체성 — Hedge + Evidential + Attitude 복합</div>
+    <div class="pass-tags"><span class="ptag ptag-d">Hedge</span><span class="ptag ptag-a">Evidential</span><span class="ptag ptag-c">Attitude</span></div></div>
+  </div>
+  <div class="pass-tip">💡 필자가 어떤 부분에서 Hedge를 쓰고, 어떤 부분에서 Booster를 쓰는지 표시하면서 읽어봐. 확신의 패턴이 보여!</div>
+  <div class="pass-body">
+    Our sense of who we are is constructed, in large part, from our memories.
+    Every time we recall a memory, we partly reconstruct it —
+    blending what <span class="hl-a">actually</span> happened with subsequent experience and expectation.
+    <span class="hl-b">Neuroscientist Daniel Schacter has called</span> this "memory's seven sins" —
+    the systematic ways in which memory fails us.
+    Such failures, however, are <span class="hl-a">not merely</span> bugs in an otherwise perfect system;
+    they reflect the fact that memory evolved <span class="hl-a">not</span> for accuracy
+    <span class="hl-a">but</span> for adaptive utility.
+    This insight reshapes how we <span class="hl-e">should</span> understand both eyewitness testimony and trauma:
+    in both cases, memory is doing exactly what it evolved to do,
+    even when the outcome is <span class="hl-d">deeply</span> problematic.
+  </div>
+  <div style="margin-top:8px;font-size:.77rem;color:#555;background:#f9f9f7;border-radius:6px;padding:8px 12px;">
+    Evidential: "Schacter has called" = 권위자 인용으로 신뢰도 강화 | Booster: "not merely / not…but" = 강한 반박 | Hedge: "should understand" = 규범적 제안(조동사) | Attitude: "deeply problematic" = 부정 태도
+  </div>
+</div>
+<div class="pg s-concept" id="pg83">
+<div class="s-eyebrow">CH6 · Application</div>
+  <div class="s-h2">필자 태도 추론법 — <em>Metadiscourse로 태도 읽기</em></div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>필자 태도 추론 4단계:</strong><br>
+        ① Attitude Marker 수집 (troubling/striking/importantly)<br>
+        ② Hedge vs Booster 비율 확인<br>
+        ③ 어떤 주장에 Booster를 쓰는가?<br>
+        ④ Shell Noun의 평가 방향과 종합
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:var(--c6);">태도 유형별 표지</div>
+        <div class="cb-desc">
+          <strong>비판적·회의적:</strong> assumption / troubling / unfortunately / challenges<br>
+          <strong>지지·긍정적:</strong> finding / remarkably / well-documented / confirms<br>
+          <strong>중립·균형적:</strong> Hedge 다수 + Both/Neither + evidence suggests<br>
+          <strong>강한 확신:</strong> Booster 집중 + undeniably + not always
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="pass-body" style="font-size:.81rem;background:#fafaf8;border-radius:8px;padding:12px;border:1px solid #e5e7eb;">
+        <strong>예시: 유기농 논쟁 필자 태도?</strong><br><br>
+        Attitude: "popular assumption" (회의적) / "striking finding" (놀라움)<br>
+        Booster: "no consistent evidence" (확실한 부정)<br>
+        Hedge: "may be acting on an assumption" (소비자 행동 조심스럽게 비판)<br>
+        Shell Noun: assumption→finding→claim (회의→반박→범위 한정)<br><br>
+        → <strong>결론:</strong> 유기농 영양 우월성 주장에 회의적이지만, 환경적 가치는 인정하는 균형 잡힌 비판적 태도
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-qa" id="pg84">
+<div class="qa-title">CH6 · Practice A — Metadiscourse 추론</div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>15.</strong> "This <em>may</em> help explain why many people report remembering very little of what they read online." — 밑줄 'may'의 담화 기능은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q84_1')">① 주장의 강도를 높이는 Booster</div>
+      <div class="opt2" onclick="chk(this,true,'q84_1')">② 확실성을 낮추는 Hedge — 설명 가능성을 제시하되 단정 짓지 않음</div>
+      <div class="opt2" onclick="chk(this,false,'q84_1')">③ 독자를 참여시키는 Engagement Marker</div>
+      <div class="opt2" onclick="chk(this,false,'q84_1')">④ 출처를 표시하는 Evidential</div>
+    </div>
+    <div class="q-exp2" id="q84_1">may = 조동사 Hedge. "help explain"도 완곡 표현. 단순히 "this explains"라고 하면 Booster가 돼. may가 붙으면 "설명할 수 있을지도"라는 가능성 제시로 확신 수준 낮춤.</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>16.</strong> "Its gravitational effects are <em>undeniable</em>." — 밑줄 표현의 담화 기능은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q84_2')">① Hedge — 조심스러운 주장</div>
+      <div class="opt2" onclick="chk(this,true,'q84_2')">② Booster — 반박 불가능한 사실로 단정</div>
+      <div class="opt2" onclick="chk(this,false,'q84_2')">③ Attitude Marker — 놀라움 표현</div>
+      <div class="opt2" onclick="chk(this,false,'q84_2')">④ Frame Marker — 텍스트 구조 알림</div>
+    </div>
+    <div class="q-exp2" id="q84_2">undeniable = 부인할 수 없는 = 강한 Booster. 다크 매터의 역설 구조에서: 존재는 undeniable(Booster) + 정체는 "remains partially understood"(Hedge). 확신의 비대칭이 역설을 만들어!</div>
+  </div>
+</div>
+<div class="pg s-qa" id="pg85">
+<div class="qa-title">CH6 · Practice B — Metadiscourse 고난도</div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>17.</strong> "Consider what happens when people know what others think before forming their own opinion." — 'Consider'의 담화 기능은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q85_1')">① Frame Marker — 섹션 전환 알림</div>
+      <div class="opt2" onclick="chk(this,true,'q85_1')">② Engagement Marker — 독자를 논증 과정에 직접 참여시킴</div>
+      <div class="opt2" onclick="chk(this,false,'q85_1')">③ Evidential — 연구 출처 표시</div>
+      <div class="opt2" onclick="chk(this,false,'q85_1')">④ Self-mention — 필자 자기 언급</div>
+    </div>
+    <div class="q-exp2" id="q85_1">Consider = Engagement Marker. "독자여, 이 상황을 직접 생각해봐" = 독자를 사고 실험에 참여시킴. 단순히 사실 나열하는 것보다 더 강한 설득 효과.</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>18.</strong> "Research by Mullainathan and Shafir has demonstrated that the mental burden of managing scarce resources consumes cognitive bandwidth." — 이 문장에 사용된 Metadiscourse 두 가지는?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q85_2')">① Hedge + Frame Marker</div>
+      <div class="opt2" onclick="chk(this,true,'q85_2')">② Evidential(연구자 인용) + Booster(demonstrated)</div>
+      <div class="opt2" onclick="chk(this,false,'q85_2')">③ Attitude Marker + Engagement</div>
+      <div class="opt2" onclick="chk(this,false,'q85_2')">④ Self-mention + Code Gloss</div>
+    </div>
+    <div class="q-exp2" id="q85_2">"Research by Mullainathan and Shafir" = Evidential (특정 연구자 인용으로 권위 강화). "has demonstrated" = Booster (단순 suggests/indicates보다 훨씬 강한 확증 동사). 두 개가 결합해 주장의 신뢰도를 극대화.</div>
+  </div>
+</div>
+<div class="pg s-passage" id="pg86">
+<div class="pass-header">
+    <div class="pass-num" style="background:var(--c6);">10</div>
+    <div><div class="pass-title">효율성의 역설 — Metadiscourse 총망라 분석</div>
+    <div class="pass-tags"><span class="ptag ptag-d">Hedge</span><span class="ptag ptag-a">Booster</span><span class="ptag ptag-b">Engagement</span><span class="ptag ptag-c">Self-mention</span></div></div>
+  </div>
+  <div class="pass-tip">💡 이 지문은 Metadiscourse가 가장 다양하게 쓰인 고난도 지문이야. 각 밑줄 표현의 종류를 먼저 혼자 분류해봐!</div>
+  <div class="pass-body">
+    We build faster roads and end up with more traffic.
+    We design more fuel-efficient engines and find ourselves consuming more fuel.
+    <span class="hl-d">Each of these outcomes illustrates</span> a pattern economists call the Jevons Paradox:
+    improvements in efficiency tend to increase, rather than decrease, overall consumption.
+    <span class="hl-e">Is this a counsel of despair?</span> <span class="hl-a">Not necessarily.</span>
+    The paradox does <span class="hl-a">not mean</span> that efficiency is worthless;
+    it means that efficiency <span class="hl-a">alone is insufficient</span>.
+    <span class="hl-b">Think of</span> efficiency as a tool, not a strategy —
+    like all tools, it requires a purpose.
+    In the absence of binding constraints, efficiency gains <span class="hl-a">will reliably be absorbed</span> by expanded use.
+    <span class="hl-c">I argue</span> that the question is not whether to pursue efficiency
+    but how to embed it within a framework that ensures gains are not simply reinvested in more consumption.
+  </div>
+  <div style="margin-top:8px;font-size:.76rem;color:#555;background:#f9f9f7;border-radius:6px;padding:8px 12px;line-height:1.7;">
+    🟠 Engagement: "Think of" (독자 참여) / 수사의문문 + "Not necessarily"(독자 오독 방지)<br>
+    🟢 Booster: "not mean / alone is insufficient / will reliably" (확신 있는 주장)<br>
+    🔵 Self-mention: "I argue" (핵심 주장 직접 선언)
+  </div>
+</div>
+<div class="pg s-dark" id="pg87">
+<div class="s-eyebrow" style="font-family:'JetBrains Mono';font-size:.6rem;font-weight:700;letter-spacing:3px;color:rgba(45,26,90,.7);margin-bottom:8px;">CH6 · Master Checklist</div>
+  <div style="font-family:'Playfair Display';font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:16px;">Metadiscourse 완전 정복 체크리스트</div>
+  <div class="g2" style="gap:14px;">
+    <ul class="checklist dark" style="font-size:.83rem;">
+      <li>Hedge = 확신 완화 (may/might/suggest)</li>
+      <li>Booster = 확신 강화 (clearly/demonstrate)</li>
+      <li>Hedge/Booster 비율 = 필자 확신 지도</li>
+      <li>Attitude = 감정·태도 표지 (troubling/striking)</li>
+      <li>Evidential = 출처 표시 (according to/X argues)</li>
+    </ul>
+    <ul class="checklist dark" style="font-size:.83rem;">
+      <li>Engagement: Consider/Note that/Think of = 독자 참여</li>
+      <li>Frame Marker = 구조 안내 (First/To conclude)</li>
+      <li>Code Gloss = 재정의 (i.e./that is/대시 삽입)</li>
+      <li>Self-mention: I argue = 핵심 주장 신호</li>
+      <li>Shell Noun + Metadiscourse 통합 읽기</li>
+    </ul>
+  </div>
+</div>
+<div class="pg s-qa" id="pg88">
+<div class="qa-title">CH6 · Practice C — 필자 태도 추론</div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>19.</strong> 다음 중 가장 강한 Hedge를 포함한 문장은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q88_1')">① "Its gravitational effects are undeniable."</div>
+      <div class="opt2" onclick="chk(this,false,'q88_1')">② "Research has demonstrated that memory evolved for adaptive utility."</div>
+      <div class="opt2" onclick="chk(this,true,'q88_1')">③ "Our intuitions may reflect a bias toward the familiar."</div>
+      <div class="opt2" onclick="chk(this,false,'q88_1')">④ "There is no consistent evidence for this claim."</div>
+    </div>
+    <div class="q-exp2" id="q88_1">③ "may reflect" = 조동사 may + reflect(중립 동사) = 가장 약한 주장. ①undeniable = Booster. ②demonstrated = Booster. ④"no consistent" = 부정 Booster.</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>20.</strong> "Unfortunately, the pace of ice melt has accelerated beyond model predictions." — 'unfortunately'의 담화 기능은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q88_2')">① Hedge — 확신을 낮춤</div>
+      <div class="opt2" onclick="chk(this,false,'q88_2')">② Booster — 확신을 높임</div>
+      <div class="opt2" onclick="chk(this,true,'q88_2')">③ Attitude Marker — 이 사실에 대한 필자의 부정적 감정·가치 판단 표현</div>
+      <div class="opt2" onclick="chk(this,false,'q88_2')">④ Engagement Marker — 독자 참여 유도</div>
+    </div>
+    <div class="q-exp2" id="q88_2">unfortunately = Attitude Marker. "이 사실이 안타깝다"는 필자의 감정·가치 판단을 드러냄. Hedge는 확신 수준 조절, Booster는 확신 강화, Attitude는 감정·태도 표현 — 세 가지는 다른 차원이야!</div>
+  </div>
+</div>
+<div class="pg s-qa" id="pg89">
+<div class="qa-title">CH6 · Practice D — Metadiscourse 종합</div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>21.</strong> "I argue that the question is not whether to pursue efficiency but how to embed it within a framework..." — 이 문장에서 필자가 Self-mention을 사용한 이유는?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q89_1')">① 글의 구조를 알리는 Frame Marker로 사용</div>
+      <div class="opt2" onclick="chk(this,true,'q89_1')">② 이것이 필자의 핵심 주장임을 직접 표시 — 독자에게 "이 문장이 내가 하고 싶은 말이야"라고 신호</div>
+      <div class="opt2" onclick="chk(this,false,'q89_1')">③ 출처를 표시하는 Evidential</div>
+      <div class="opt2" onclick="chk(this,false,'q89_1')">④ 독자를 참여시키는 Engagement Marker</div>
+    </div>
+    <div class="q-exp2" id="q89_1">Self-mention "I argue" = 필자가 자신의 핵심 주장을 직접 선언하는 신호. 학술 텍스트에서 "I argue that..."이 나오면 그 문장이 주제문일 확률이 매우 높아. 시험에서 이 신호를 놓치지 마!</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>22.</strong> "Note that this finding does not mean organic farming has no value." — 이 문장의 기능은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q89_2')">① Hedge — 주장 확신 완화</div>
+      <div class="opt2" onclick="chk(this,true,'q89_2')">② Engagement Marker — 독자의 오해 가능 지점을 직접 짚어 오독 방지</div>
+      <div class="opt2" onclick="chk(this,false,'q89_2')">③ Booster — 강한 단정</div>
+      <div class="opt2" onclick="chk(this,false,'q89_2')">④ Evidential — 출처 표시</div>
+    </div>
+    <div class="q-exp2" id="q89_2">Note that = Engagement Marker. "독자여, 이 점을 주목해" = 독자가 오해할 수 있는 지점을 직접 짚어서 오독 방지. "이 발견이 유기농 전체를 부정하는 게 아니다"라는 범위 한정도 동시에 수행.</div>
+  </div>
+</div>
+<div class="pg s-dark" id="pg90">
+<div style="font-family:'Playfair Display';font-size:1.6rem;font-weight:700;color:var(--shift-gold2);margin-bottom:4px;">Chapter 6 완료</div>
+  <div style="font-size:.9rem;color:rgba(255,255,255,.55);margin-bottom:18px;">이제 텍스트의 모든 6개 층을 읽을 수 있어.</div>
+  <div class="g2" style="gap:10px;">
+    <div class="card-dark" style="border-left:3px solid var(--c1);">
+      <div class="card-head">L1 결속 장치</div>
+      <div class="card-body" style="font-size:.78rem;">this/they/such — 지시어 추적으로 흐름 파악</div>
+    </div>
+    <div class="card-dark" style="border-left:3px solid var(--c2);">
+      <div class="card-head">L2 Shell Noun</div>
+      <div class="card-body" style="font-size:.78rem;">필자의 평가 렌즈 — 포장으로 논평</div>
+    </div>
+    <div class="card-dark" style="border-left:3px solid var(--c3);">
+      <div class="card-head">L3 연결사</div>
+      <div class="card-body" style="font-size:.78rem;">논리의 신호등 — 관계로 선택</div>
+    </div>
+    <div class="card-dark" style="border-left:3px solid var(--c4);">
+      <div class="card-head">L4 글의 구조</div>
+      <div class="card-body" style="font-size:.78rem;">텍스트의 건축 — 7대 구조로 주제문 위치 예측</div>
+    </div>
+    <div class="card-dark" style="border-left:3px solid var(--c5);">
+      <div class="card-head">L5 수사적 장치</div>
+      <div class="card-body" style="font-size:.78rem;">설득의 기술 — 역설·유추·수사의문·대조대구</div>
+    </div>
+    <div class="card-dark" style="border-left:3px solid var(--c6);">
+      <div class="card-head">L6 Metadiscourse ★</div>
+      <div class="card-body" style="font-size:.78rem;">필자의 목소리 — Hedge·Booster·Engagement</div>
+    </div>
+  </div>
+  <div style="margin-top:14px;font-size:.82rem;color:rgba(255,255,255,.4);font-family:'JetBrains Mono';">다음: 종합 전략 + 통합 실전 →</div>
+</div>
+<div class="pg s-concept" id="pg91">
+<div class="s-eyebrow">종합 · Integration Strategy</div>
+  <div class="s-h2">통합 독해 전략 — <em>6층을 동시에 읽는 법</em></div>
+  <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px;">
+    <div class="hbox hbox-teal"   style="font-size:.83rem;"><strong>Step 1 — 결속 장치(L1):</strong> this/they/such 밑줄 → 지시 대상 추적 → 흐름 확보</div>
+    <div class="hbox hbox-purple" style="font-size:.83rem;"><strong>Step 2 — Shell Noun(L2):</strong> this + 명사 발견 → 평가 방향 판단 → 연쇄 읽기</div>
+    <div class="hbox hbox-blue"   style="font-size:.83rem;"><strong>Step 3 — 연결사(L3):</strong> 관계 파악 → 2×2 매트릭스 → In short 위치 확인</div>
+    <div class="hbox hbox-red"    style="font-size:.83rem;"><strong>Step 4 — 글의 구조(L4):</strong> 신호어로 구조 분류 → 주제문 위치 예측</div>
+    <div class="hbox hbox-green"  style="font-size:.83rem;"><strong>Step 5 — 수사 장치(L5):</strong> 역설·유추·수사의문문 발견 → 설득 의도 파악</div>
+    <div class="hbox hbox-indigo" style="font-size:.83rem;"><strong>Step 6 — Metadiscourse(L6):</strong> Hedge/Booster 비율 → 필자 확신 지도 → 태도 종합</div>
+  </div>
+  <div class="hbox hbox-gold" style="margin-top:8px;font-size:.83rem;">
+    <strong>실전 팁:</strong> 시험장에서 매번 6단계를 다 할 수 없어. <em>L2(Shell Noun) + L3(연결사) + L4(구조)</em>를 먼저 빠르게 스캔하면 주제문과 흐름이 잡혀. L6(Metadiscourse)는 필자 태도 문제에서 집중적으로 사용해.
+  </div>
+</div>
+<div class="pg s-concept" id="pg92">
+<div class="s-eyebrow">종합 · Problem Types</div>
+  <div class="s-h2">수능형 문제 유형별 <em>핵심 전략</em></div>
+  <table class="cmp-table" style="margin-top:8px;font-size:.8rem;">
+    <tr><th>문제 유형</th><th>핵심 전략</th><th>주요 도구</th></tr>
+    <tr><td><strong>빈칸 추론</strong></td><td>빈칸 앞 Shell Noun 방향 + 연결사 관계</td><td>L2 + L3</td></tr>
+    <tr><td><strong>주제·요지</strong></td><td>In short / I argue 뒤 + 마지막 문장</td><td>L3 + L4 + L6</td></tr>
+    <tr><td><strong>순서 배열</strong></td><td>This/Such 지시 대상 + 연결사 방향</td><td>L1 + L3</td></tr>
+    <tr><td><strong>흐름 이탈</strong></td><td>화제 이탈 + 결속 장치 끊김</td><td>L1 + L3</td></tr>
+    <tr><td><strong>필자 태도</strong></td><td>Hedge/Booster 비율 + Attitude Marker</td><td>L6</td></tr>
+    <tr><td><strong>지시어 추론</strong></td><td>수·성 일치 + 맥락 대입 테스트</td><td>L1</td></tr>
+  </table>
+</div>
+<div class="pg s-concept" id="pg93">
+<div class="s-eyebrow">종합 · Blank Inference</div>
+  <div class="s-h2">빈칸 추론 마스터 공식</div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+    <div class="hbox hbox-gold" style="font-size:.84rem;">
+      <strong>공식 1 — Shell Noun 빈칸:</strong> 빈칸 + "this ___ has consequences / challenges / demonstrates"<br>
+      → 뒤 동사의 긍/부정으로 방향 결정 → 맞는 Shell Noun 선택
+    </div>
+    <div class="hbox hbox-blue" style="font-size:.84rem;">
+      <strong>공식 2 — 연결사 빈칸:</strong> 앞뒤 문장 관계 먼저 파악 → 2×2 매트릭스 적용<br>
+      → In short 뒤 = 주제문 → 빈칸이 마지막이면 주제 관련 내용
+    </div>
+    <div class="hbox hbox-purple" style="font-size:.84rem;">
+      <strong>공식 3 — 내용 빈칸:</strong> 빈칸 앞 결속 장치(this/such) 확인 → 앞 문장 전체가 힌트<br>
+      → Hedge(may/suggest) 있으면 → 조심스러운 주장 내용 / Booster(clearly) 있으면 → 확신 있는 내용
+    </div>
+    <div class="hbox hbox-teal" style="font-size:.84rem;">
+      <strong>공식 4 — 역접 빈칸:</strong> However/By contrast 앞뒤 = 반대 내용<br>
+      → 앞 내용의 반대 방향으로 빈칸 채우기
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg94">
+<div class="s-eyebrow">종합 · Ordering</div>
+  <div class="s-h2">순서 배열 마스터 공식</div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div class="hbox hbox-teal" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>Step 1 — 주어진 문장 분석:</strong><br>
+        어떤 개념을 처음 도입하는가? → 이것을 받는 "This/Such/They"가 있는 단락이 바로 다음에 와야 해.
+      </div>
+      <div class="hbox hbox-blue" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>Step 2 — 각 단락 첫 표현 확인:</strong><br>
+        "This [명사]" → 앞 내용을 받음 → 앞에 그 내용이 있어야<br>
+        "However / Furthermore" → 연결사로 앞 내용과의 관계 파악<br>
+        "On the other hand" → 대조 전환 신호
+      </div>
+      <div class="hbox hbox-gold" style="font-size:.84rem;">
+        <strong>Step 3 — 마지막 단락 확인:</strong><br>
+        "The solution / In conclusion / Therefore" → 결론 단락<br>
+        "this tension / this debate" → 앞의 논쟁을 종합하는 단락
+      </div>
+    </div>
+    <div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:#0f766e;">순서 배열 실전 패턴</div>
+        <div class="cb-desc">
+          <strong>패턴 1 (긍정→반론→종합):</strong><br>
+          (A) 긍정 설명 → (B) "However/Critics" 반론 → (C) "The solution/this tension" 종합<br><br>
+          <strong>패턴 2 (현상→원인→결과):</strong><br>
+          (A) 현상 도입 → (B) "This occurs because..." 원인 → (C) "Consequently..." 결과<br><br>
+          <strong>패턴 3 (일반→구체→결론):</strong><br>
+          (A) 주장 → (B) "For example..." 예시 → (C) "Therefore..." 결론
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-concept" id="pg95">
+<div class="s-eyebrow">종합 · Author's Attitude</div>
+  <div class="s-h2">필자 태도 마스터 공식</div>
+  <div class="g2" style="gap:12px;margin-top:8px;">
+    <div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div class="hbox hbox-red" style="font-size:.83rem;"><strong>비판적·회의적:</strong> assumption(가정) + troubling + unfortunately + challenges + overturned</div>
+        <div class="hbox hbox-green" style="font-size:.83rem;"><strong>지지·긍정적:</strong> finding + remarkably + well-documented + confirms + achievement</div>
+        <div class="hbox hbox-blue" style="font-size:.83rem;"><strong>중립·균형적:</strong> Hedge 다수 + Both/Neither + evidence suggests + open question</div>
+        <div class="hbox hbox-indigo" style="font-size:.83rem;"><strong>강한 확신·단정적:</strong> Booster 집중 + undeniably + clearly + not always + I argue</div>
+        <div class="hbox hbox-purple" style="font-size:.83rem;"><strong>역설적·아이러니:</strong> paradox + ironically + yet/but + designed to X → became Y</div>
+      </div>
+    </div>
+    <div>
+      <div class="hbox hbox-gold" style="margin-bottom:8px;font-size:.84rem;">
+        <strong>태도 추론 체크리스트:</strong><br>
+        ① 글 첫 Shell Noun의 평가 방향은?<br>
+        ② Hedge vs Booster 어느 쪽이 더 많은가?<br>
+        ③ "not mean / does not imply"로 범위를 한정하는가?<br>
+        ④ 마지막 문장에서 결론을 어떻게 맺는가?
+      </div>
+      <div class="concept-box">
+        <div class="cb-label" style="color:#7c3aed;">함정 주의!</div>
+        <div class="cb-desc">
+          "This finding does not mean..." 패턴 = 필자가 오독 방지용으로 범위를 한정하는 것. 이것 자체가 태도가 되지 않도록 주의. 뒤에 나오는 실제 주장이 태도를 결정해.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg s-passage" id="pg96">
+<div class="pass-header">
+    <div class="pass-num" style="background:#1a1208;">★</div>
+    <div><div class="pass-title">통합 고난도 — 다크 매터와 인식의 한계</div>
+    <div class="pass-tags"><span class="ptag ptag-a">역설+대조대구</span><span class="ptag ptag-b">Hedge/Booster</span><span class="ptag ptag-c">Shell Noun</span><span class="ptag ptag-d">원인-결과</span></div></div>
+  </div>
+  <div class="pass-tip">💡 모든 층을 동시에 읽어봐: 결속 장치 + Shell Noun + 수사 장치 + Metadiscourse</div>
+  <div class="pass-body">
+    Dark matter presents science with one of its most profound
+    <span class="hl-b">paradoxes</span>: we know it <span class="hl-a">exists</span>, yet we have never directly <span class="hl-a">observed</span> it.
+    It neither emits, absorbs, nor reflects light —
+    invisible to every instrument we have built to detect the universe.
+    And yet its gravitational effects are <span class="hl-a">undeniable</span>.
+    Galaxies rotate at speeds that <span class="hl-e">should</span>, according to known physics, tear them apart;
+    they do not, because invisible mass holds them together.
+    We know what dark matter <span class="hl-c">does</span>;
+    we do not know what it <span class="hl-c">is</span>.
+    This <span class="hl-b">asymmetry</span> — between functional knowledge and ontological ignorance —
+    is <span class="hl-d">unusual</span> in science, where understanding <span class="hl-a">typically</span> follows observation.
+    What dark matter reveals is not a gap in our data
+    but a gap in the very <span class="hl-b">categories</span> through which we perceive the universe:
+    we built our instruments to detect the electromagnetic spectrum,
+    and reality, it turns out, is largely <span class="hl-e">indifferent</span> to our instruments.
+  </div>
+  <div style="margin-top:8px;font-size:.76rem;color:#555;background:#f9f9f7;border-radius:6px;padding:8px 12px;line-height:1.7;">
+    역설: exists↔never observed | 대조대구: does↔is | Booster: undeniable | Hedge: should/typically | Shell Noun: paradoxes/asymmetry/categories | Attitude: unusual(놀라움)
+  </div>
+</div>
+<div class="pg s-qa" id="pg97">
+<div class="qa-title">종합 실전 문제 A — 통합 추론</div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>23.</strong> S96 지문의 "We know what dark matter does; we do not know what it is." — 이 문장에 동시에 사용된 수사 장치와 Metadiscourse는?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,true,'q97_1')">① 대조대구(does↔is) + 대조 구조로 역설 표현</div>
+      <div class="opt2" onclick="chk(this,false,'q97_1')">② Hedge + Engagement Marker</div>
+      <div class="opt2" onclick="chk(this,false,'q97_1')">③ 유추 + Evidential</div>
+      <div class="opt2" onclick="chk(this,false,'q97_1')">④ 병렬 + Booster</div>
+    </div>
+    <div class="q-exp2" id="q97_1">완전 동일 구조 "we (do not) know what it [does/is]"에서 동사만 반대 = 대조대구. 기능(does) vs 정체(is)의 극적 간극을 한 문장에 압축 = 역설 표현. 수사 장치(대조대구)와 내용(역설)이 결합!</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>24.</strong> S96 지문에서 "should...tear them apart; they do not" — 'should'의 담화 기능은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q97_2')">① Engagement Marker</div>
+      <div class="opt2" onclick="chk(this,true,'q97_2')">② Hedge 겸 역설 장치 — 기대(should)와 현실(do not)의 모순으로 다크 매터의 역설 강조</div>
+      <div class="opt2" onclick="chk(this,false,'q97_2')">③ Booster</div>
+      <div class="opt2" onclick="chk(this,false,'q97_2')">④ Attitude Marker</div>
+    </div>
+    <div class="q-exp2" id="q97_2">should = 기대·예상을 나타내는 조동사(Hedge 계열). "should tear apart"(기대) vs "do not"(현실) = 이것 자체가 역설의 언어적 표현. Metadiscourse(Hedge)와 수사 장치(역설)가 동시에 작동하는 고급 표현!</div>
+  </div>
+</div>
+<div class="pg s-qa" id="pg98">
+<div class="qa-title">종합 실전 문제 B — 주제·태도 종합</div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>25.</strong> S96 지문의 주제로 가장 적절한 것은?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q98_1')">① 다크 매터는 빛을 흡수하지 않는다</div>
+      <div class="opt2" onclick="chk(this,true,'q98_1')">② 다크 매터의 역설(존재는 알지만 정체는 모름)은 데이터 부족이 아니라 우주를 인식하는 범주 자체의 한계를 드러낸다</div>
+      <div class="opt2" onclick="chk(this,false,'q98_1')">③ 은하가 예상보다 빠르게 회전한다</div>
+      <div class="opt2" onclick="chk(this,false,'q98_1')">④ 더 나은 관측 장비가 필요하다</div>
+    </div>
+    <div class="q-exp2" id="q98_1">마지막 문장 = 주제문: "not a gap in our data but a gap in the very categories" = 데이터 부족X / 인식 범주의 한계O. 역설(paradox) → 대조대구(does/is) → asymmetry → 결론(categories). Shell Noun 연쇄가 주제를 향해 수렴!</div>
+  </div>
+  <div class="q-block">
+    <div class="q-stem2"><strong>26.</strong> S96 지문에서 다크 매터에 대한 필자의 태도를 Metadiscourse 근거로 추론하면?</div>
+    <div class="q-opts2">
+      <div class="opt2" onclick="chk(this,false,'q98_2')">① 다크 매터 존재를 의심한다 (Hedge 많음)</div>
+      <div class="opt2" onclick="chk(this,true,'q98_2')">② 존재는 확신(Booster: undeniable)하지만 정체는 모른다(Hedge: partially understood) — 확신과 무지의 공존</div>
+      <div class="opt2" onclick="chk(this,false,'q98_2')">③ 과학 기술의 발전을 낙관한다</div>
+      <div class="opt2" onclick="chk(this,false,'q98_2')">④ 물리학 법칙이 틀렸다고 주장한다</div>
+    </div>
+    <div class="q-exp2" id="q98_2">Booster "undeniable" = 존재는 확신. 마지막 문장 "only partially understood" = 정체는 모름(약한 Hedge). 이 비대칭이 역설(paradox)의 언어적 근거야. Metadiscourse로 역설을 읽는 가장 고급 독해!</div>
+  </div>
+</div>
+<div class="pg s-dark" id="pg99">
+<div style="font-family:'Playfair Display';font-size:1.5rem;font-weight:700;color:var(--shift-gold2);margin-bottom:4px;">최종 마스터 체크리스트</div>
+  <div style="font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:14px;">The Shift — 6층 독해 완전 정복</div>
+  <div class="g2" style="gap:10px;">
+    <div>
+      <div style="font-size:.7rem;font-weight:700;font-family:'JetBrains Mono';color:var(--c1);margin-bottom:5px;letter-spacing:1px;">L1 결속 장치</div>
+      <ul class="checklist dark" style="font-size:.8rem;">
+        <li>this = 앞 포장+논평 / it = 중립 지시</li>
+        <li>the former/latter = 딱 2개만</li>
+        <li>such+명사 = 범주화</li>
+        <li>콤마+which = 앞 절 전체</li>
+        <li>so/not = 명제 대체</li>
+      </ul>
+      <div style="font-size:.7rem;font-weight:700;font-family:'JetBrains Mono';color:var(--c2);margin-top:10px;margin-bottom:5px;letter-spacing:1px;">L2 Shell Noun</div>
+      <ul class="checklist dark" style="font-size:.8rem;">
+        <li>포장 + 평가 방향 동시 수행</li>
+        <li>연쇄 읽기 = 논리 지도</li>
+        <li>수식어가 방향 확정</li>
+      </ul>
+      <div style="font-size:.7rem;font-weight:700;font-family:'JetBrains Mono';color:var(--c3);margin-top:10px;margin-bottom:5px;letter-spacing:1px;">L3 연결사</div>
+      <ul class="checklist dark" style="font-size:.8rem;">
+        <li>관계 먼저 / 2×2 매트릭스</li>
+        <li>In short = 주제문 신호</li>
+        <li>Admittedly = 인정+유지</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size:.7rem;font-weight:700;font-family:'JetBrains Mono';color:var(--c4);margin-bottom:5px;letter-spacing:1px;">L4 글의 구조</div>
+      <ul class="checklist dark" style="font-size:.8rem;">
+        <li>연역=첫문장 / 귀납=마지막 문장</li>
+        <li>비교-대조=마지막 종합</li>
+        <li>분류: "not X but Y" = 기준 공개</li>
+      </ul>
+      <div style="font-size:.7rem;font-weight:700;font-family:'JetBrains Mono';color:var(--c5);margin-top:10px;margin-bottom:5px;letter-spacing:1px;">L5 수사적 장치</div>
+      <ul class="checklist dark" style="font-size:.8rem;">
+        <li>역설: 설계↔결과 반전</li>
+        <li>유추: 공통 속성 = 메시지</li>
+        <li>수사의문문: 반대 방향 주장</li>
+        <li>대조대구: 같은 구조, 핵심어만 반대</li>
+      </ul>
+      <div style="font-size:.7rem;font-weight:700;font-family:'JetBrains Mono';color:var(--c6);margin-top:10px;margin-bottom:5px;letter-spacing:1px;">L6 Metadiscourse ★</div>
+      <ul class="checklist dark" style="font-size:.8rem;">
+        <li>Hedge = 확신 완화 (may/suggest)</li>
+        <li>Booster = 확신 강화 (clearly/demonstrate)</li>
+        <li>Engagement: Consider/Note = 독자 참여</li>
+        <li>I argue = 핵심 주장 신호</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="pg s-back" id="pg100">
+<div style="position:relative;z-index:2;text-align:center;padding:40px;">
+    <div style="font-family:'JetBrains Mono';font-size:.62rem;font-weight:700;letter-spacing:4px;color:rgba(212,168,67,.4);margin-bottom:20px;text-transform:uppercase;">The Shift · PLA · English Reading Mastery</div>
+    <div style="font-family:'Playfair Display';font-size:clamp(2.5rem,6vw,5rem);font-weight:900;font-style:italic;color:var(--shift-gold);line-height:.9;margin-bottom:8px;">The</div>
+    <div style="font-family:'Playfair Display';font-size:clamp(2.5rem,6vw,5rem);font-weight:900;color:#fff;line-height:.9;margin-bottom:28px;letter-spacing:-2px;">Shift</div>
+    <div style="width:40px;height:1px;background:rgba(212,168,67,.4);margin:0 auto 24px;"></div>
+    <div style="font-size:.82rem;color:rgba(255,255,255,.35);line-height:1.9;font-family:'Noto Serif KR',serif;">
+      결속 장치 · Shell Noun · 연결사<br>
+      글의 구조 · 수사적 장치 · Metadiscourse<br>
+      <span style="color:rgba(212,168,67,.5);">100 슬라이드 · 6개 챕터 · 26개 지문 · 104개 실전 문제</span>
+    </div>
+    <div style="margin-top:28px;font-family:'JetBrains Mono';font-size:.65rem;color:rgba(255,255,255,.15);letter-spacing:2px;">
+      © 2026 Phillips Leaders Academy · All Rights Reserved
+    </div>
+  </div>
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(212,168,67,.06),transparent 70%);"></div>
+</div>
+    <div id="pbar"></div>
+  </div>
+  <div id="nav-bar">
+    <div class="nb" id="btn-home" style="-webkit-tap-highlight-color:transparent;touch-action:manipulation;" style="font-size:.7rem;letter-spacing:0;font-family:'Noto Sans KR',sans-serif;">표지</div>
+    <div class="nb" id="btn-prev" style="-webkit-tap-highlight-color:transparent;touch-action:manipulation;">&#8592;</div>
+    <div id="slide-info">01 / 100</div>
+    <div class="nb" id="btn-next" style="-webkit-tap-highlight-color:transparent;touch-action:manipulation;">&#8594;</div>
+    <div id="score-pill" onclick="resetScore()">&#9733; <span id="sc">0</span>/<span id="st">0</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var PASS='pla2026', TOTAL=100, cur=1;
+  var score=0, total_q=0, answered={};
+  var startX=0, startY=0, dragging=false;
+
+  /* 비번 */
+  function initPW(){
+    var ov=document.getElementById('pw-overlay');
+    if(sessionStorage.getItem('ts26')===PASS){ ov.style.display='none'; boot(); return; }
+    ov.style.display='flex';
+    var inp=document.getElementById('pw-input');
+    var btn=document.getElementById('pw-btn');
+    function tryPW(){
+      var v=inp.value.trim();
+      if(v===PASS){ sessionStorage.setItem('ts26',PASS); ov.style.display='none'; boot(); }
+      else{
+        var e=document.getElementById('pw-error');
+        e.style.display='block'; inp.value=''; inp.focus();
+        setTimeout(function(){e.style.display='none';},2000);
+      }
+    }
+    btn.addEventListener('click', tryPW);
+    inp.addEventListener('keydown', function(e){if(e.key==='Enter')tryPW();});
+    setTimeout(function(){inp.focus();},300);
+  }
+
+  /* 부팅 */
+  function boot(){
+    document.getElementById('app').style.display='flex';
+    show(1);
+    /* 탭바 클릭 */
+    document.querySelectorAll('.tb-ch').forEach(function(b){
+      b.addEventListener('click', function(){
+        go(parseInt(b.dataset.n));
+      });
+    });
+    /* 이전/다음 버튼 */
+    document.getElementById('btn-home').addEventListener('click', function(){go(1);});
+    document.getElementById('btn-prev').addEventListener('click', function(){go(cur-1);});
+    document.getElementById('btn-next').addEventListener('click', function(){go(cur+1);});
+    /* 터치 */
+    var stage=document.getElementById('stage');
+    stage.addEventListener('touchstart', function(e){
+      startX=e.touches[0].clientX;
+      startY=e.touches[0].clientY;
+      dragging=true;
+    },{passive:true});
+    stage.addEventListener('touchend', function(e){
+      if(!dragging)return; dragging=false;
+      var dx=e.changedTouches[0].clientX-startX;
+      var dy=e.changedTouches[0].clientY-startY;
+      if(Math.abs(dx)>Math.abs(dy)*1.3 && Math.abs(dx)>35){
+        if(dx<0)go(cur+1); else go(cur-1);
+      }
+    },{passive:true});
+    /* 키보드 */
+    document.addEventListener('keydown', function(e){
+      if(e.target.tagName==='INPUT')return;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();go(cur+1);}
+      if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(cur-1);}
+    });
+  }
+
+  /* 이동 */
+  function go(n){
+    if(n<1||n>TOTAL)return;
+    var oldEl=document.getElementById('pg'+cur);
+    var newEl=document.getElementById('pg'+n);
+    if(!oldEl||!newEl)return;
+    /* 방향 결정 */
+    var dir=n>cur?1:-1;
+    /* 현재 슬라이드 나가기 */
+    oldEl.style.transition='none';
+    oldEl.style.transform='translateX(0)';
+    newEl.style.transition='none';
+    newEl.style.transform='translateX('+(dir*100)+'%)';
+    /* 강제 reflow */
+    newEl.getBoundingClientRect();
+    /* 애니메이션 */
+    oldEl.style.transition='transform .28s cubic-bezier(.4,0,.2,1)';
+    newEl.style.transition='transform .28s cubic-bezier(.4,0,.2,1)';
+    oldEl.style.transform='translateX('+(-dir*100)+'%)';
+    newEl.style.transform='translateX(0)';
+    /* 슬라이드 상단으로 */
+    newEl.scrollTop=0;
+    cur=n;
+    updateUI();
+  }
+
+  function show(n){
+    /* 초기: 모든 슬라이드를 오른쪽으로 */
+    for(var i=1;i<=TOTAL;i++){
+      var s=document.getElementById('pg'+i);
+      if(s){ s.style.transition='none'; s.style.transform='translateX(100%)'; }
+    }
+    var el=document.getElementById('pg'+n);
+    if(el){ el.style.transition='none'; el.style.transform='translateX(0)'; }
+    cur=n;
+    updateUI();
+  }
+
+  function updateUI(){
+    document.getElementById('slide-info').textContent=
+      String(cur).padStart(2,'0')+' / '+TOTAL;
+    document.getElementById('pbar').style.width=((cur/TOTAL)*100)+'%';
+    var tgts=[1,6,21,34,45,56,67,91,TOTAL+1];
+    document.querySelectorAll('.tb-ch').forEach(function(b,i){
+      b.classList.toggle('on', cur>=tgts[i]&&cur<tgts[i+1]);
+    });
+  }
+
+  /* 채점 */
+  window.chk=function(el,correct,qid){
+    if(answered[qid])return;
+    answered[qid]=true; total_q++;
+    var block=el.closest('.q-block');
+    if(correct){score++;el.classList.add('ok');}
+    else{
+      el.classList.add('no');
+      block.querySelectorAll('.opt2').forEach(function(o){
+        if((o.getAttribute('onclick')||'').indexOf('true,')>=0)o.classList.add('ok');
+      });
+    }
+    block.querySelectorAll('.opt2').forEach(function(o){
+      if(!o.classList.contains('ok')&&!o.classList.contains('no'))o.classList.add('dim');
+    });
+    var exp=document.getElementById(qid);
+    if(exp)exp.classList.add('show');
+    document.getElementById('sc').textContent=score;
+    document.getElementById('st').textContent=total_q;
+  };
+
+  window.resetScore=function(){
+    if(!confirm('점수를 초기화할까요?'))return;
+    score=0;total_q=0;answered={};
+    document.querySelectorAll('.opt2').forEach(function(o){o.classList.remove('ok','no','dim');});
+    document.querySelectorAll('.q-exp2').forEach(function(e){e.classList.remove('show');});
+    document.getElementById('sc').textContent=0;
+    document.getElementById('st').textContent=0;
+  };
+
+  /* 시작 */
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded', initPW);
+  } else {
+    initPW();
+  }
+})();
+</script>
+</body>
+</html>
